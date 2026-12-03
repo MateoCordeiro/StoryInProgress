@@ -1,4 +1,6 @@
 Feature: Login Requirements
+  US2: As a user I want to securely access my account so I can interact with the Planetarium in a secure environment
+  The scenarios in this file all relate to the login page
 
   Background:
     Given the Planetarium application is available
@@ -14,12 +16,7 @@ Feature: Login Requirements
     Given the user is logged in as "Batman" with password "Iamthenight1939"
     Then the Planetarium home page should be displayed
 
-#    Examples:
-#      | username | password        | ownPlanet | ownMoon | otherPlanet | otherMoon |
-#      | Batman   | Iamthenight1939 | Earth     | Luna    | Mars        | Titan     |
-#      | Superman | Iamop1938       | Mars      | Titan   | Earth       | Luna      |
-
-   # sad path
+  # sad path
   Scenario: User should not be able to log in with invalid credentials
     Given the user is on the login page
     When the user attempts to log in with username "invaliduser" and password "Wrong123"
