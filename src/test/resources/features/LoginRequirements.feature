@@ -5,18 +5,18 @@ Feature: Login Requirements
   Background:
     Given the Planetarium application is available
 
-  # security sr1
+  # security sr1 (password is a protected field)
   Scenario: Password should be masked on the login page
     Given the user is on the login page
     When the user enters a password
     Then the password should be masked
 
-  # happy path
+  # happy path, good credentials
   Scenario: User should be able to log in with valid credentials
     Given the user is logged in as "Batman" with password "Iamthenight1939"
     Then the Planetarium home page should be displayed
 
-  # sad path
+  # sad path, wrong username/password
   Scenario: User should not be able to log in with invalid credentials
     Given the user is on the login page
     When the user attempts to log in with username "invaliduser" and password "Wrong123"
@@ -34,3 +34,17 @@ Feature: Login Requirements
     Given the user is logged in as "Batman" with password "Iamthenight1939"
     When the user accesses the Planetarium home page
     Then the Planetarium home page should be displayed
+
+  # sad path, missing input
+  Scenario Outline: Login is rejected when required credentials are missing
+    Given the user is on the login page
+    When the user attempts to log in with username "<username>" and password "<password>"
+    Then the login should be rejected
+
+    #the empty fields are interpreted as an empty string ("")
+    Examples:
+      | username | password         |
+      |          | Iamthenight1939  |
+      | Batman   |                  |
+      |          |                  |
+

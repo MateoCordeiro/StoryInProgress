@@ -50,7 +50,7 @@ public class LoginRequirementsSteps {
     }
 
     // Scenario 2 and 5: Successful login
-    // Login is implemented in CommonSteps.java.
+    // Login step is implemented in CommonSteps.java.
 
     @Then("the Planetarium home page should be displayed")
     public void planetariumHomePageShouldBeDisplayed() {
@@ -63,7 +63,7 @@ public class LoginRequirementsSteps {
         );
     }
 
-    // Scenario 3: Invalid login
+    // Scenario 3 and 6: Invalid login
     @When("the user attempts to log in with username {string} and password {string}")
     public void userAttemptsToLogIn(String username, String password) {
         loginPage.login(username, password);
@@ -98,7 +98,7 @@ public class LoginRequirementsSteps {
         driver.get(BASE_URL + "/planetarium");
     }
 
-    // This test fails due to defect in program
+    // This test fails due to defect in program, or browser caching issue
     @Then("access should be denied")
     public void accessShouldBeDenied() {
         Assertions.assertNotEquals(
@@ -112,6 +112,7 @@ public class LoginRequirementsSteps {
     public void userShouldBeRedirectedToLoginPage() {
         String currentUrl = driver.getCurrentUrl();
 
+        assert currentUrl != null; //this prevents the chance of a null pointer exception
         Assertions.assertTrue(
                 currentUrl.equals(BASE_URL + "/")
                         || currentUrl.contains("/login"),
