@@ -80,6 +80,13 @@ Feature: Open an account
       | Username | today                           | Invalid password |
       | Username | TODAY                           | Invalid password |
 
+    # Each value meets every other password rule, so the special character is the only reason to refuse it
+    @UOR8 @KAN-44
+    Examples: UOR8 password special characters other than _ and -
+      | username | password  | alert            |
+      | Username | Pass#w0rd | Invalid password |
+      | Username | Pa$sw0rd  | Invalid password |
+
     @SR1 @KAN-46
     Examples: Blank fields
       | username | password  | alert            |
