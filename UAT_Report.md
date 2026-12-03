@@ -1,0 +1,85 @@
+# Planetarium – User Acceptance Testing Report (Sprint 1)
+
+Each User Story is scored and justified in a paragraph covering the four UAT questions from the Test Plan:
+**Is the service intuitive? Is it easy to use? Does it inspire confidence? Is it pleasing to look at?**
+
+**Scoring:** 1 = bad · 2 = ok · 3 = good · 4 = exceptional
+A story with a happy-path defect cannot be scored 3 (good) or 4 (exceptional).
+
+| User Story | Score | Tester |
+|---|---|---|
+| US1 – Open an account | | |
+| US2 – Securely access my account | | |
+| US3 – See my planets and moons | 3 | Lewis |
+| US4 – Add planets and moons | | |
+| US5 – Remove planets and moons | | |
+
+---
+
+## US1 – As a new user I want to open an account with the Planetarium so I can save my celestial findings
+
+**Score:**
+
+**Intuitive:**
+
+**Easy to use:**
+
+**Inspires confidence:**
+
+**Pleasing to look at:**
+
+---
+
+## US2 – As a user I want to securely access my account so I can interact with the Planetarium in a secure environment
+
+**Score:**
+
+**Intuitive:**
+
+**Easy to use:**
+
+**Inspires confidence:**
+
+**Pleasing to look at:**
+
+---
+
+## US3 – As a user I want to see my planets and moons added to the Planetarium so I can track my findings
+
+**Score: 3 (Good)**
+
+**Intuitive:** The home page clearly presents the user's planets and moons in a single table, and the greeting makes it obvious which user is logged in. The Owner column displays the owner's user ID number rather than a username.
+
+**Easy to use:** Each row is labeled with its type, so planets and moons can be told apart, although the moon image looks similar to a planet image. With only a few items the table is easy to read, but there's no searching, filtering or grouping; rows are only ordered by ID. With a larger collection, finding a specific planet or moon would become difficult.
+
+**Inspires confidence:** The page works, but it feels dated and clunky for a modern web app and could use improvement. Confidence is also reduced by a security issue found during testing: a logged-in user can retrieve another user's planets and moons by changing the user ID in the API request. Users expect their data to be private, so this undermines trust in the application.
+
+**Pleasing to look at:** The background image fits well with the planet and moon images, with no visual conflict. The text is readable and understandable, but the font is small and would benefit from being larger. Overall, the core purpose of viewing one's planets and moons is fully met, and the issues noted are improvements rather than blockers.
+
+---
+
+## US4 – As a user I want to add new planets and moons to the Planetarium so I can update my findings
+
+**Score:**
+
+**Intuitive:**
+
+**Easy to use:**
+
+**Inspires confidence:**
+
+**Pleasing to look at:**
+
+---
+
+## US5 – As a user I want to remove planets and moons from the Planetarium so I can correct my findings
+
+**Score:**
+
+**Intuitive:**
+
+**Easy to use:**
+
+**Inspires confidence:**
+
+**Pleasing to look at:**
