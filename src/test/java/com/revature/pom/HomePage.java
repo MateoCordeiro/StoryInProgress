@@ -100,7 +100,27 @@ public class HomePage {
     public boolean clicksDelete(){
         boolean deleteWorked=false;
         //Need some way to check for bad http requests?
-        
+        //Actually could check if the item exists in the given item as has row, false if neither, then delete, checking if either one
+        String valueToDelete=deletionInput.getText();
+        boolean isMoon=hasRow("moon",valueToDelete);
+        boolean isPlanet=hasRow("planet", valueToDelete);
+        if(!isPlanet&&!isMoon){//not in list at all
+            return false;
+        }
+        //click to delete
+        deletionButton.click();
+
+        if(isMoon){
+            if(!hasRow("moon",valueToDelete)){
+                deleteWorked=true;
+            }
+        }
+        else{
+            if(!hasRow("planet",valueToDelete)){
+                deleteWorked=true;
+            }
+        }
         return deleteWorked;
+        //should return the given value there, true if properly deleted, false otherwise
     }
 }

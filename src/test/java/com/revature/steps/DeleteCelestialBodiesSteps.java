@@ -6,6 +6,8 @@ import io.cucumber.java.en.When;
 import java.time.Duration;
 import static com.revature.TestRunner.*;
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -34,11 +36,13 @@ public class DeleteCelestialBodiesSteps {
     @When("{Name} is input by the user for deletion")
     public void nameNotFound(String Name){
         //input the element into the given table
-
+        boolean isMoon=homePage.hasRow("moon",Name);
+        boolean isPlanet=homePage.hasRow("planet",Name);
     }
     @Then("Alert user that deletion could not happen")
     public void alertDeletionFailure(){
-
+        boolean alerted=homePage.clicksDelete();
+        Assertions.assertFalse(alerted,"Deletion did not occur");
     }
 
 
