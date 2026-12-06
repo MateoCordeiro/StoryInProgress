@@ -18,8 +18,8 @@ Feature: Delete Planets and Moons
 
     #Second Option: object to be deleted does not exist,Sad path
     Scenario Outline: Name to be deleted does not exist
-      Given :"<Name>" is input by the user for deletion
-      When :"<Name>" is not found within the table
+      Given :"<Name>" is not found within the table
+      When :"<Name>" is input by the user for deletion
       Then :Alert user that deletion could not happen
       Examples:
         | Name |
@@ -58,7 +58,7 @@ Feature: Delete Planets and Moons
           | Planet |
           |Krynn   |
           |Toril   |
-          
+
 
 #Need examples for each test
 

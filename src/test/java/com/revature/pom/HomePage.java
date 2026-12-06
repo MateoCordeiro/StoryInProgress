@@ -26,6 +26,14 @@ public class HomePage {
 
     @FindBy(id = "celestialTable")
     private WebElement celestialTable;
+    @FindBy(id ="deleteInput")
+    private WebElement deletionInput;
+
+    @FindBy(id="deleteButton")
+    private WebElement deletionButton;
+
+    @FindBy(id="locationSelect")
+    private WebElement buttonType;
 
     public HomePage(WebDriver driver) {
         this.driver = driver;
@@ -71,5 +79,28 @@ public class HomePage {
             }
         }
         return false;
+    }
+    public void deletionAttempt(String type,String name){
+        deletionInput.sendKeys(name);
+        //check the deletebutton
+        String deleteType=buttonType.getAttribute("value");//i think that gets the value for it?
+        if(!(deleteType.toLowerCase().equals(type))){
+         //find out way to change thing
+            List<WebElement> optionSelect=driver.findElements(By.tagName("option"));
+            if(optionSelect.get(0).getText().equals(type.toLowerCase())){
+                optionSelect.get(0).click();
+            }
+            else{
+                optionSelect.get(1).click();
+            }
+        }
+        //this should set everything up for us
+    }
+    //this next method actually clicks the delete method itself
+    public boolean clicksDelete(){
+        boolean deleteWorked=false;
+        //Need some way to check for bad http requests?
+        
+        return deleteWorked;
     }
 }
