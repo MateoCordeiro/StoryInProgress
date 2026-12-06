@@ -8,43 +8,47 @@ A story with a happy-path defect cannot be scored 3 (good) or 4 (exceptional).
 
 | User Story | Score | Tester |
 |---|---|---|
-| US1 – Open an account | | |
-| US2 – Securely access my account | | |
+| US1 – Open an account | 3| Mateo C|
+| US2 – Securely access my account | 3 | David V|
 | US3 – See my planets and moons | 3 | Lewis |
 | US4 – Add planets and moons | | |
 | US5 – Remove planets and moons | | |
 
 ---
 
-## US1 – As a new user I want to open an account with the Planetarium so I can save my celestial findings
+## US1 – As a new user, I want to open an account with the Planetarium so I can save my celestial findings
 
-**Score:**
+**Score: 3 (Good)**
 
-**Intuitive:**
+**Intuitive:** The page has one clear job: a "Create Account" heading, a username field, a password field and a Create button, and the login page links to it with "Create an Account". What the page never explains is what a valid username or password looks like (5–30 characters, starting with a letter, a password with a lowercase letter, an uppercase letter and a number, and only `_` and `-` as special characters). A new user only learns the rules by getting them wrong.
 
-**Easy to use:**
+**Easy to use:** With valid details, creating an account takes a few seconds, and the user is sent straight to the login page. Mistakes are harder to recover from. Invalid input brings up a browser pop-up that only says "Invalid username" or "Invalid password", without saying which rule was broken. Choosing a username that is already taken shows nothing at all: the server refuses it, but the page ignores the response, so the user is left on the form not knowing what happened. The fields use placeholder text instead of labels, which disappears once the user starts typing and gives screen readers less to work with. After signing up, the user has to type the same credentials again to log in.
 
-**Inspires confidence:**
+**Inspires confidence:** The password is masked while it is typed and is sent in the body of the request, not in the URL. A manual security check found that the server never returns the password in plain text after registering or logging in (SR1). The silent failure on a duplicate username works against confidence, because the user can't tell whether an account was created. The browser pop-ups also feel dated compared with messages shown on the page.
 
-**Pleasing to look at:**
+**Pleasing to look at:** The form is a simple dark card centered on a plain black background, so there is nothing to distract from it, but it feels bare and has none of the space theme. The "login" link back to the login page is very small and hard to read or click.
 
----
-
-## US2 – As a user I want to securely access my account so I can interact with the Planetarium in a secure environment
-
-**Score:**
-
-**Intuitive:**
-
-**Easy to use:**
-
-**Inspires confidence:**
-
-**Pleasing to look at:**
+**Test Findings:** All 31 automated US1 tests pass: 13 valid accounts created, 14 invalid inputs refused, 2 username uniqueness checks and 2 password masking checks. No happy-path defects were found. The main usability issue is that a duplicate username gets no feedback on the page, even though the server responds with "Invalid username".
 
 ---
 
-## US3 – As a user I want to see my planets and moons added to the Planetarium so I can track my findings
+## US2 – As a user, I want to securely access my account so I can interact with the Planetarium in a secure environment
+
+**Score: 3 (Good)**
+
+**Intuitive:** Incredibly intuitive. The Login page has one purpose that is aligned with the user story. The Login page lets users enter their credentials and access their home page or navigate to the register page.
+
+**Easy to use:** Yes, the page requires minimal technical knowledge to navigate. The page lacks login instructions such as an "enter password here: " phrase or help section. These may not be needed due to the simple layout of the page. However, those are commonly found features a user might expect. The page works well with screen readers, making it accessible for blind or impaired users. 
+
+**Inspires confidence:** As an existing user, the page would be trustworthy. However, as a new user or outsider, I would have no context from the page or even know why I need an account in the first place. This is fine for an internal product, but a product intended for the public should include an about section. The page lacks security indicators and security certificates, which can lead to lower confidence in the security and encryption of the site.
+
+**Pleasing to look at:** The lack of distraction is nice. As far as styling goes, there are some missing margins/padding. The "Create an Account" button should be larger for ease of use, especially on mobile devices, and to increase readability. The page lacks any brand-specific theming.
+
+**Test Findings:** The login page is fully functional and provides the user with the ability to securely access their account. The account seems to automatically log out when exiting the page. However, if you did not hit the log out button before leaving the page and try to navigate back to that page, you will be signed in as a "null" user. The expected behavior here is that you would be redirected to the homepage. This bug does not directly negate the user story but can cause issues. For example, if the user were to bookmark their home page and does not log out before leaving, they will be directed to the null user when opening their bookmark. To bypass this, the user then has to log out of user "null" before being redirected to the login screen.
+
+---
+
+## US3 – As a user, I want to see my planets and moons added to the Planetarium so I can track my findings
 
 **Score: 3 (Good)**
 
@@ -58,7 +62,7 @@ A story with a happy-path defect cannot be scored 3 (good) or 4 (exceptional).
 
 ---
 
-## US4 – As a user I want to add new planets and moons to the Planetarium so I can update my findings
+## US4 – As a user, I want to add new planets and moons to the Planetarium so I can update my findings
 
 **Score:**
 
@@ -72,7 +76,7 @@ A story with a happy-path defect cannot be scored 3 (good) or 4 (exceptional).
 
 ---
 
-## US5 – As a user I want to remove planets and moons from the Planetarium so I can correct my findings
+## US5 – As a user, I want to remove planets and moons from the Planetarium so I can correct my findings
 
 **Score:**
 

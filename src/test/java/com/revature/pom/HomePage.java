@@ -1,5 +1,6 @@
 package com.revature.pom;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
@@ -8,8 +9,10 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
 
@@ -80,6 +83,117 @@ public class HomePage {
         }
         return false;
     }
+
+    // US4: create planets and moons
+
+    public void createPlanet(String name, Path image) {
+        selectBodyType("planet");
+        fillTextField("planetNameInput", name);
+        submitCreationForm("planetImageInput", image);
+    }
+
+    public void createMoon(String name, String planetId, Path image) {
+        selectBodyType("moon");
+        fillTextField("moonNameInput", name);
+        fillTextField("orbitedPlanetInput", planetId);
+        submitCreationForm("moonImageInput", image);
+    }
+
+    private void selectBodyType(String type) {
+        WebElement dropdown = wait.until(
+                ExpectedConditions.elementToBeClickable(By.id("locationSelect"))
+        );
+        new Select(dropdown).selectByValue(type);
+    }
+
+    private void fillTextField(String fieldId, String value) {
+        WebElement field = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.id(fieldId))
+        );
+        field.clear();
+        if (!value.isEmpty()) {
+            field.sendKeys(value);
+        }
+    }
+
+    private void submitCreationForm(String imageFieldId, Path image) {
+        WebElement imageField = driver.findElement(By.id(imageFieldId));
+        imageField.clear();
+        if (image != null) {
+            imageField.sendKeys(image.toAbsolutePath().toString());
+        }
+
+        By submitButton = By.cssSelector("#inputContainer .submit-button");
+        wait.until(ExpectedConditions.elementToBeClickable(submitButton)).click();
+    }
+
+    public String getOwnerId(String type, String name) {
+        return waitForRowCells(type, name).get(3).getText();
+    }
+
+    public String getPlanetId(String name) {
+        return waitForRowCells("planet", name).get(1).getText();
+    }
+
+    private List<WebElement> waitForRowCells(String type, String name) {
+        return wait.ignoring(StaleElementReferenceException.class).until(d -> {
+            for (WebElement row : celestialTable.findElements(By.tagName("tr"))) {
+                List<WebElement> cells = row.findElements(By.tagName("td"));
+                if (cells.size() >= 4
+                        && cells.get(0).getText().equals(type)
+                        && cells.get(2).getText().equals(name)) {
+                    return cells;
+                }
+            }
+            return null;
+        });
+    }
+
+    public String firstOwnedPlanetId() {
+        waitUntilLoaded();
+        return wait.until(d -> {
+            for (WebElement row : celestialTable.findElements(By.tagName("tr"))) {
+                List<WebElement> cells = row.findElements(By.tagName("td"));
+                if (cells.size() >= 2 && cells.get(0).getText().equals("planet")) {
+                    return cells.get(1).getText();
+                }
+            }
+            return null;
+        });
+    }
+
+    public List<List<String>> getSeededTableRows() {
+        waitUntilLoaded();
+        // Both test accounts have a seed moon. Moons load in a second request after planets.
+        wait.until(d -> !celestialTable.findElements(By.xpath(".//tr/td[1][text()='moon']")).isEmpty());
+        return celestialTable.findElements(By.cssSelector("tr:has(td)")).stream()
+                .map(row -> row.findElements(By.tagName("td")).stream()
+                        .limit(4).map(WebElement::getText).toList())
+                .toList();
+    }
+
+    public String readAndAcceptAlert() {
+        try {
+            Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+            String message = alert.getText();
+            alert.accept();
+            return message;
+        } catch (TimeoutException e) {
+            return null;
+        }
+    }
+
+    public String getDisplayedImageSource(String type, String name) {
+        WebElement image = waitForRowCells(type, name).get(4).findElement(By.tagName("img"));
+        wait.until(d -> image.isDisplayed() && Integer.parseInt(image.getDomProperty("naturalWidth")) > 0);
+        return image.getDomAttribute("src");
+    }
+
+    public void logOut() {
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("logoutButton"))).click();
+        wait.until(ExpectedConditions.titleIs("Planetarium Login"));
+    }
+
     public void deletionAttempt(String type,String name){
         deletionInput.sendKeys(name);
         //check the deletebutton
