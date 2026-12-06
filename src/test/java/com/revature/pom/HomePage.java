@@ -29,6 +29,14 @@ public class HomePage {
 
     @FindBy(id = "celestialTable")
     private WebElement celestialTable;
+    @FindBy(id ="deleteInput")
+    private WebElement deletionInput;
+
+    @FindBy(id="deleteButton")
+    private WebElement deletionButton;
+
+    @FindBy(id="locationSelect")
+    private WebElement buttonType;
 
     public HomePage(WebDriver driver) {
         this.driver = driver;
@@ -184,5 +192,49 @@ public class HomePage {
     public void logOut() {
         wait.until(ExpectedConditions.elementToBeClickable(By.id("logoutButton"))).click();
         wait.until(ExpectedConditions.titleIs("Planetarium Login"));
+    }
+
+    public void deletionAttempt(String type,String name){
+        deletionInput.sendKeys(name);
+        //check the deletebutton
+        String deleteType=buttonType.getAttribute("value");//i think that gets the value for it?
+        if(!(deleteType.toLowerCase().equals(type))){
+         //find out way to change thing
+            List<WebElement> optionSelect=driver.findElements(By.tagName("option"));
+            if(optionSelect.get(0).getText().equals(type.toLowerCase())){
+                optionSelect.get(0).click();
+            }
+            else{
+                optionSelect.get(1).click();
+            }
+        }
+        //this should set everything up for us
+    }
+    //this next method actually clicks the delete method itself
+    public boolean clicksDelete(){
+        boolean deleteWorked=false;
+        //Need some way to check for bad http requests?
+        //Actually could check if the item exists in the given item as has row, false if neither, then delete, checking if either one
+        String valueToDelete=deletionInput.getText();
+        boolean isMoon=hasRow("moon",valueToDelete);
+        boolean isPlanet=hasRow("planet", valueToDelete);
+        if(!isPlanet&&!isMoon){//not in list at all
+            return false;
+        }
+        //click to delete
+        deletionButton.click();
+
+        if(isMoon){
+            if(!hasRow("moon",valueToDelete)){
+                deleteWorked=true;
+            }
+        }
+        else{
+            if(!hasRow("planet",valueToDelete)){
+                deleteWorked=true;
+            }
+        }
+        return deleteWorked;
+        //should return the given value there, true if properly deleted, false otherwise
     }
 }
