@@ -4,6 +4,7 @@ import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -194,47 +195,25 @@ public class HomePage {
         wait.until(ExpectedConditions.titleIs("Planetarium Login"));
     }
 
-    public void deletionAttempt(String type,String name){
+    // ---------- US5: delete ----------
+
+    // Picks moon or planet in the dropdown, types the name and clicks Delete
+    public void deleteBody(String type, String name) {
+        new Select(wait.until(ExpectedConditions.elementToBeClickable(buttonType))).selectByValue(type);
+        deletionInput.clear();
         deletionInput.sendKeys(name);
-        //check the deletebutton
-        String deleteType=buttonType.getAttribute("value");//i think that gets the value for it?
-        if(!(deleteType.toLowerCase().equals(type))){
-         //find out way to change thing
-            List<WebElement> optionSelect=driver.findElements(By.tagName("option"));
-            if(optionSelect.get(0).getText().equals(type.toLowerCase())){
-                optionSelect.get(0).click();
-            }
-            else{
-                optionSelect.get(1).click();
-            }
-        }
-        //this should set everything up for us
+        deletionButton.click();
     }
-    //this next method actually clicks the delete method itself
-    public boolean clicksDelete(){
-        boolean deleteWorked=false;
-        //Need some way to check for bad http requests?
-        //Actually could check if the item exists in the given item as has row, false if neither, then delete, checking if either one
-        String valueToDelete=deletionInput.getText();
-        boolean isMoon=hasRow("moon",valueToDelete);
-        boolean isPlanet=hasRow("planet", valueToDelete);
-        if(!isPlanet&&!isMoon){//not in list at all
+
+    // The page only reloads the table when the server accepts the delete (204).
+    // A refused delete shows an alert instead, so the row never goes away.
+    public boolean waitForRowToDisappear(String type, String name) {
+        try {
+            wait.ignoring(StaleElementReferenceException.class)
+                .until(d -> !hasRow(type, name));
+            return true;
+        } catch (TimeoutException | UnhandledAlertException e) {
             return false;
         }
-        //click to delete
-        deletionButton.click();
-
-        if(isMoon){
-            if(!hasRow("moon",valueToDelete)){
-                deleteWorked=true;
-            }
-        }
-        else{
-            if(!hasRow("planet",valueToDelete)){
-                deleteWorked=true;
-            }
-        }
-        return deleteWorked;
-        //should return the given value there, true if properly deleted, false otherwise
     }
 }
