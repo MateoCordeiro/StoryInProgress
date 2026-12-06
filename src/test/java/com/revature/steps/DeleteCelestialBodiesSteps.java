@@ -44,6 +44,35 @@ public class DeleteCelestialBodiesSteps {
         boolean alerted=homePage.clicksDelete();
         Assertions.assertFalse(alerted,"Deletion did not occur");
     }
+    @Given("{Name} exists with specific{correctType}")
+    public void existsInFile(String name, String correctType){
+        boolean givenType=homePage.hasRow(correctType.toLowerCase(),name);
+        Assertions.assertTrue(givenType,"Should exist with given type and data");
+    }
+    @When("User inputs {Name} to delete with given {incorrectType}")
+    public void inputIncorrectInfo(String name, String incorrectType){
+        homePage.deletionAttempt(incorrectType,name);
+    }
+    @Then("Alert user that given body was an incorrect body type")
+    public void alertIncorrectType(){
+        boolean alerted=homePage.clicksDelete();
+        Assertions.assertFalse(alerted,"Deletion occured, error");
+    }
+    @Given("{Name} exists with given {correctType}")
+    public void properNameExists(String Name, String correctType){
+        boolean exists= homePage.hasRow(correctType.toLowerCase(),Name);
+        Assertions.assertTrue(exists,"Does not exist in given data");
+    }
+    @When("User inputs {Name} to delete with given {correctType}")
+    public void deletionAttempt(String Name,String correctType){
+        homePage.deletionAttempt(correctType.toLowerCase(),Name);
+    }
+    @Then("Delete given body from the database")
+    public void didDelete(){
+        boolean deleted=homePage.clicksDelete();
+        Assertions.assertTrue(deleted,"Did not delete for some reason");
+    }
+    
 
 
 
