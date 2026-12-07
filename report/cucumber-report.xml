@@ -1,0 +1,914 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="133.61" tests="85" skipped="0" failures="6" errors="0" timestamp="2026-12-07T19:17:07.331389100Z">
+<testcase classname="Add new planets and moons" name="Add a planet without an image" time="1.771">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user creates a planet named "Nova 7" without an image..............passed
+Then the celestial table should show planet "Nova 7"........................passed
+When the user refreshes the home page.......................................passed
+Then the celestial table should show planet "Nova 7"........................passed
+And the owner ID for planet "Nova 7" should be 1............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Add a moon to Earth without an image" time="1.803">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user creates a moon named "Nova Minor" orbiting planet ID "1" without an image..passed
+Then the celestial table should show moon "Nova Minor"......................passed
+When the user refreshes the home page.......................................passed
+Then the celestial table should show moon "Nova Minor"......................passed
+And the owner ID for moon "Nova Minor" should be 1..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="A moon belongs to the planet selected by the user" time="2.38">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user creates a planet named "Atlas" without an image...............passed
+Then the celestial table should show planet "Atlas".........................passed
+When the user creates a moon named "Echo" orbiting the planet named "Atlas"..passed
+Then the celestial table should show moon "Echo"............................passed
+And the owner ID for moon "Echo" should match the ID of planet "Atlas"......passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Accept names at the minimum and maximum lengths - #1.1" time="1.458">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new planet named "A" using otherwise valid details..passed
+Then the celestial table should show planet "A".............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Accept names at the minimum and maximum lengths - #1.2" time="1.46">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new planet named "123456789012345678901234567890" using otherwise valid details..passed
+Then the celestial table should show planet "123456789012345678901234567890"..passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Accept names at the minimum and maximum lengths - #1.3" time="1.157">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new moon named "B" using otherwise valid details....passed
+Then the celestial table should show moon "B"...............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Accept names at the minimum and maximum lengths - #1.4" time="1.659">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new moon named "123456789012345678901234567890" using otherwise valid details..passed
+Then the celestial table should show moon "123456789012345678901234567890"..passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reject an empty name or a name longer than 30 characters - #1.1" time="1.259">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new planet named "" using otherwise valid details...passed
+Then the user should see an invalid planet name alert.......................passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reject an empty name or a name longer than 30 characters - #1.2" time="0.741">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new planet named "1234567890123456789012345678901" using otherwise valid details..passed
+Then the user should see an invalid planet name alert.......................passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reject an empty name or a name longer than 30 characters - #1.3" time="1.941">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new moon named "" using otherwise valid details.....passed
+Then the user should see an invalid moon name alert.........................passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reject an empty name or a name longer than 30 characters - #1.4" time="1.233">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new moon named "1234567890123456789012345678901" using otherwise valid details..passed
+Then the user should see an invalid moon name alert.........................passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Accept letters, numbers, spaces, underscores, and dashes - #1.1" time="1.419">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new planet named "aB2 A_-b" using otherwise valid details..passed
+Then the celestial table should show planet "aB2 A_-b"......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Accept letters, numbers, spaces, underscores, and dashes - #1.2" time="1.625">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new moon named "mO7 M_-n" using otherwise valid details..passed
+Then the celestial table should show moon "mO7 M_-n"........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reject a name containing an unsupported character - #1.1" time="1.017">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new planet named "Nova#7" using otherwise valid details..passed
+Then the user should see an invalid planet name alert.......................passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reject a name containing an unsupported character - #1.2" time="1.376">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new moon named "Nova#7" using otherwise valid details..passed
+Then the user should see an invalid moon name alert.........................passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reject a duplicate name in the same account - #1.1" time="2.289">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new planet named "Atlas" using otherwise valid details..passed
+Then the celestial table should show planet "Atlas".........................passed
+When the user submits a new planet named "Atlas" using otherwise valid details..passed
+And the user checks for a creation alert....................................passed
+Then after refresh exactly one planet named "Atlas" should appear in the celestial table..passed
+And the user should have seen a duplicate planet name alert.................passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reject a duplicate name in the same account - #1.2" time="2.142">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new moon named "Atlas Minor" using otherwise valid details..passed
+Then the celestial table should show moon "Atlas Minor".....................passed
+When the user submits a new moon named "Atlas Minor" using otherwise valid details..passed
+And the user checks for a creation alert....................................passed
+Then after refresh exactly one moon named "Atlas Minor" should appear in the celestial table..passed
+And the user should have seen a duplicate moon name alert...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="A name already used by another account is unavailable - #1.1" time="3.128">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new planet named "Solara" using otherwise valid details..passed
+Then the celestial table should show planet "Solara"........................passed
+When the user logs out......................................................passed
+And the user is logged in as "Superman" with password "Iamop1938"...........passed
+And the user has noted the current celestial table rows.....................passed
+And the user submits a new planet named "Solara" using otherwise valid details..passed
+And the user checks for a creation alert....................................passed
+Then the celestial table rows should remain unchanged after refresh.........passed
+And the user should have seen a duplicate planet name alert.................passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="A name already used by another account is unavailable - #1.2" time="2.94">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new moon named "Solara One" using otherwise valid details..passed
+Then the celestial table should show moon "Solara One"......................passed
+When the user logs out......................................................passed
+And the user is logged in as "Superman" with password "Iamop1938"...........passed
+And the user has noted the current celestial table rows.....................passed
+And the user submits a new moon named "Solara One" using otherwise valid details..passed
+And the user checks for a creation alert....................................passed
+Then the celestial table rows should remain unchanged after refresh.........passed
+And the user should have seen a duplicate moon name alert...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reserved seed names cannot be claimed - #1.1" time="1.549">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new planet named "Earth" using otherwise valid details..passed
+Then the user should see an alert rejecting the planet name "Earth".........passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reserved seed names cannot be claimed - #1.2" time="1.496">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new planet named "Mars" using otherwise valid details..passed
+Then the user should see an alert rejecting the planet name "Mars"..........passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reserved seed names cannot be claimed - #1.3" time="1.678">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new moon named "Luna" using otherwise valid details..passed
+Then the user should see an alert rejecting the moon name "Luna"............passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reserved seed names cannot be claimed - #1.4" time="1.636">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new moon named "Titan" using otherwise valid details..passed
+Then the user should see an alert rejecting the moon name "Titan"...........passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="A moon requires an existing planet - #1.1" time="1.154">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user creates a moon named "Drifter" orbiting planet ID "" without an image..passed
+Then the user should see an alert rejecting the planet ID...................passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="A moon requires an existing planet - #1.2" time="1.221">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user creates a moon named "Drifter" orbiting planet ID "999999" without an image..passed
+Then the user should see an alert rejecting the planet ID...................passed
+And the celestial table rows should remain unchanged after refresh..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Save a celestial body with a JPEG or PNG image - #1.1" time="1.497">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new planet named "Amber World" with image "sample.jpg"..passed
+Then the celestial table should show planet "Amber World"...................passed
+When the user refreshes the home page.......................................passed
+Then the uploaded image "sample.jpg" should be displayed for planet "Amber World"..passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Save a celestial body with a JPEG or PNG image - #1.2" time="6.442">
+<failure type="org.opentest4j.AssertionFailedError" message="Expected planet not shown: Blue World ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;">
+<![CDATA[org.opentest4j.AssertionFailedError: Expected planet not shown: Blue World ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at com.revature.steps.ViewCelestialBodiesSteps.the_celestial_table_should_show_planet(ViewCelestialBodiesSteps.java:20)
+	at ✽.the celestial table should show planet "Blue World"(classpath:features/AddCelestialBodies.feature:140)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new planet named "Blue World" with image "sample.png"..passed
+Then the celestial table should show planet "Blue World"....................failed
+When the user refreshes the home page.......................................skipped
+Then the uploaded image "sample.png" should be displayed for planet "Blue World"..skipped
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Save a celestial body with a JPEG or PNG image - #1.3" time="1.164">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new moon named "Amber Moon" with image "sample.jpg"..passed
+Then the celestial table should show moon "Amber Moon"......................passed
+When the user refreshes the home page.......................................passed
+Then the uploaded image "sample.jpg" should be displayed for moon "Amber Moon"..passed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Save a celestial body with a JPEG or PNG image - #1.4" time="6.083">
+<failure type="org.opentest4j.AssertionFailedError" message="Expected moon not shown: Blue Moon ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;">
+<![CDATA[org.opentest4j.AssertionFailedError: Expected moon not shown: Blue Moon ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at com.revature.steps.ViewCelestialBodiesSteps.the_celestial_table_should_show_moon(ViewCelestialBodiesSteps.java:25)
+	at ✽.the celestial table should show moon "Blue Moon"(classpath:features/AddCelestialBodies.feature:140)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+When the user submits a new moon named "Blue Moon" with image "sample.png"..passed
+Then the celestial table should show moon "Blue Moon".......................failed
+When the user refreshes the home page.......................................skipped
+Then the uploaded image "sample.png" should be displayed for moon "Blue Moon"..skipped
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reject an unsupported image format - #1.1" time="6.566">
+<failure type="org.opentest4j.AssertionFailedError" message="expected: &lt;Invalid file type&gt; but was: &lt;null&gt;">
+<![CDATA[org.opentest4j.AssertionFailedError: expected: <Invalid file type> but was: <null>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1199)
+	at com.revature.steps.AddCelestialSteps.verifyInvalidFileAlert(AddCelestialSteps.java:163)
+	at ✽.the user should have seen an invalid file type alert(classpath:features/AddCelestialBodies.feature:157)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new planet named "Amber Rock" with image "sample.gif"..passed
+And the user checks for a creation alert....................................passed
+Then the celestial table rows should remain unchanged after refresh.........passed
+And the user should have seen an invalid file type alert....................failed
+]]></system-out>
+</testcase>
+<testcase classname="Add new planets and moons" name="Reject an unsupported image format - #1.2" time="6.28">
+<failure type="org.opentest4j.AssertionFailedError" message="expected: &lt;Invalid file type&gt; but was: &lt;null&gt;">
+<![CDATA[org.opentest4j.AssertionFailedError: expected: <Invalid file type> but was: <null>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1199)
+	at com.revature.steps.AddCelestialSteps.verifyInvalidFileAlert(AddCelestialSteps.java:163)
+	at ✽.the user should have seen an invalid file type alert(classpath:features/AddCelestialBodies.feature:157)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+Given the user has noted the current celestial table rows...................passed
+When the user submits a new moon named "Blue Rock" with image "sample.gif"..passed
+And the user checks for a creation alert....................................passed
+Then the celestial table rows should remain unchanged after refresh.........passed
+And the user should have seen an invalid file type alert....................failed
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="Unable to delete another person's celestial body - #1.1" time="2.137">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+When the user deletes the planet named "Mars"...............................passed
+And the user checks for a deletion alert....................................passed
+When the user is not logged in..............................................passed
+And the user is logged in as "Superman" with password "Iamop1938"...........passed
+And the user is on the home page............................................passed
+Then the celestial table should show planet "Mars"..........................passed
+And the user should have seen the deletion alert "Invalid planet name"......passed
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="Unable to delete another person's celestial body - #1.2" time="11.472">
+<failure type="org.opentest4j.AssertionFailedError" message="Expected moon not shown: Titan ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;">
+<![CDATA[org.opentest4j.AssertionFailedError: Expected moon not shown: Titan ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at com.revature.steps.ViewCelestialBodiesSteps.the_celestial_table_should_show_moon(ViewCelestialBodiesSteps.java:25)
+	at ✽.the celestial table should show moon "Titan"(classpath:features/DeleteCelestialBodies.feature:19)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+When the user deletes the moon named "Titan"................................passed
+And the user checks for a deletion alert....................................passed
+When the user is not logged in..............................................passed
+And the user is logged in as "Superman" with password "Iamop1938"...........passed
+And the user is on the home page............................................passed
+Then the celestial table should show moon "Titan"...........................failed
+And the user should have seen the deletion alert "Invalid moon name"........skipped
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="Name to be deleted does not exist - #1.1" time="1.524">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+Given the celestial table should not show planet "Krypton"..................passed
+When the user deletes the planet named "Krypton"............................passed
+Then the deletion should be refused with the alert "Invalid planet name"....passed
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="Name to be deleted does not exist - #1.2" time="0.999">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+Given the celestial table should not show moon "Namek"......................passed
+When the user deletes the moon named "Namek"................................passed
+Then the deletion should be refused with the alert "Invalid moon name"......passed
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="Name to be deleted does not exist - #1.3" time="0.975">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+Given the celestial table should not show planet "Xoltol"...................passed
+When the user deletes the planet named "Xoltol".............................passed
+Then the deletion should be refused with the alert "Invalid planet name"....passed
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="User attempts to delete a name with the wrong type of body - #1.1" time="2.363">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+Given the user has added a moon named "Phobos"..............................passed
+When the user deletes the planet named "Phobos".............................passed
+Then the deletion should be refused with the alert "Invalid planet name"....passed
+And the celestial table should show moon "Phobos"...........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="User attempts to delete a name with the wrong type of body - #1.2" time="1.747">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+Given the user has added a planet named "Yardrat"...........................passed
+When the user deletes the moon named "Yardrat"..............................passed
+Then the deletion should be refused with the alert "Invalid moon name"......passed
+And the celestial table should show planet "Yardrat"........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="Delete given body with name and type - #1.1" time="1.826">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+Given the user has added a moon named "Kronos"..............................passed
+When the user deletes the moon named "Kronos"...............................passed
+Then the moon "Kronos" should be removed from the celestial table...........passed
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="Delete given body with name and type - #1.2" time="2.126">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+Given the user has added a planet named "SR388".............................passed
+When the user deletes the planet named "SR388"..............................passed
+Then the planet "SR388" should be removed from the celestial table..........passed
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="Delete all moons belonging to planet being deleted - #1.1" time="4.028">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+Given the user has added a planet named "Krynn".............................passed
+And the user has added a moon named "Krynn I" orbiting "Krynn"..............passed
+And the user has added a moon named "Krynn II" orbiting "Krynn".............passed
+When the user deletes the planet named "Krynn"..............................passed
+Then the planet "Krynn" should be removed from the celestial table..........passed
+And the celestial table should show moon "Luna".............................passed
+And the celestial table should not show moon "Krynn I"......................passed
+And the celestial table should not show moon "Krynn II".....................passed
+]]></system-out>
+</testcase>
+<testcase classname="Delete Planets and Moons" name="Delete all moons belonging to planet being deleted - #1.2" time="3.969">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is logged in as "Batman" with password "Iamthenight1939".......passed
+And the user is on the home page............................................passed
+And the celestial table should show moon "Luna".............................passed
+Given the user has added a planet named "Toril".............................passed
+And the user has added a moon named "Toril I" orbiting "Toril"..............passed
+And the user has added a moon named "Toril II" orbiting "Toril".............passed
+When the user deletes the planet named "Toril"..............................passed
+Then the planet "Toril" should be removed from the celestial table..........passed
+And the celestial table should show moon "Luna".............................passed
+And the celestial table should not show moon "Toril I"......................passed
+And the celestial table should not show moon "Toril II".....................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login Requirements" name="Password should be masked on the login page" time="0.125">
+<system-out><![CDATA[
+Given the Planetarium application is available..............................passed
+Given the user is on the login page.........................................passed
+When the user enters a password.............................................passed
+Then the password should be masked..........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login Requirements" name="User should be able to log in with valid credentials" time="0.728">
+<system-out><![CDATA[
+Given the Planetarium application is available..............................passed
+Given the user is logged in as "Batman" with password "Iamthenight1939".....passed
+Then the Planetarium home page should be displayed..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login Requirements" name="User should not be able to log in with invalid credentials" time="0.684">
+<system-out><![CDATA[
+Given the Planetarium application is available..............................passed
+Given the user is on the login page.........................................passed
+When the user attempts to log in with username "invaliduser" and password "Wrong123"..passed
+Then the login should be rejected...........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login Requirements" name="Unauthenticated user should not access the Planetarium home page" time="0.112">
+<system-out><![CDATA[
+Given the Planetarium application is available..............................passed
+Given the user is not logged in.............................................passed
+When the user attempts to access the Planetarium home page..................passed
+Then access should be denied................................................passed
+And the user should be redirected to the login page.........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login Requirements" name="User must log in again after closing the browser" time="0.388">
+<failure type="org.opentest4j.AssertionFailedError" message="Invalid credentials should not grant access to the Planetarium home page ==&gt; expected: not equal but was: &lt;Home&gt;">
+<![CDATA[org.opentest4j.AssertionFailedError: Invalid credentials should not grant access to the Planetarium home page ==> expected: not equal but was: <Home>
+	at org.junit.jupiter.api.Assertions.assertNotEquals(Assertions.java:2933)
+	at com.revature.steps.LoginRequirementsSteps.accessShouldBeDenied(LoginRequirementsSteps.java:104)
+	at ✽.access should be denied(classpath:features/LoginRequirements.feature:37)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the Planetarium application is available..............................passed
+Given the user is logged in as "Batman" with password "Iamthenight1939".....passed
+When the user restarts the browser without logging out......................passed
+And the user attempts to access the Planetarium home page...................passed
+Then access should be denied................................................failed
+And the user should be redirected to the login page.........................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Login Requirements" name="Authenticated user should access the Planetarium home page" time="0.277">
+<system-out><![CDATA[
+Given the Planetarium application is available..............................passed
+Given the user is logged in as "Batman" with password "Iamthenight1939".....passed
+When the user accesses the Planetarium home page............................passed
+Then the Planetarium home page should be displayed..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login Requirements" name="Login is rejected when required credentials are missing - #1.1" time="0.222">
+<system-out><![CDATA[
+Given the Planetarium application is available..............................passed
+Given the user is on the login page.........................................passed
+When the user attempts to log in with username "" and password "Iamthenight1939"..passed
+Then the login should be rejected...........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login Requirements" name="Login is rejected when required credentials are missing - #1.2" time="0.19">
+<system-out><![CDATA[
+Given the Planetarium application is available..............................passed
+Given the user is on the login page.........................................passed
+When the user attempts to log in with username "Batman" and password "".....passed
+Then the login should be rejected...........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Login Requirements" name="Login is rejected when required credentials are missing - #1.3" time="0.676">
+<system-out><![CDATA[
+Given the Planetarium application is available..............................passed
+Given the user is on the login page.........................................passed
+When the user attempts to log in with username "" and password ""...........passed
+Then the login should be rejected...........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - SR1 passwords - #1.1" time="1.383">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "Pass_w0rd"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "Username" with password "Pass_w0rd"...........passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - SR1 passwords - #1.2" time="0.894">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "Cens0r_d"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "Username" with password "Cens0r_d"............passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR2 username length 5 and 30 - #2.1" time="0.866">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Three" and password "Pass_w0rd"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "Three" with password "Pass_w0rd"..............passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR2 username length 5 and 30 - #2.2" time="1.47">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "a23456789123456789123456789123" and password "Pass_w0rd"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "a23456789123456789123456789123" with password "Pass_w0rd"..passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR3 password length 5 and 30 - #3.1" time="0.87">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "Appl3"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "Username" with password "Appl3"...............passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR3 password length 5 and 30 - #3.2" time="1.449">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "qwertYuiopasdfghjk1zxcvbnmqwer"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "Username" with password "qwertYuiopasdfghjk1zxcvbnmqwer"..passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR4 and UOR6 username format - #4.1" time="0.884">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "First" and password "Pass_w0rd"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "First" with password "Pass_w0rd"..............passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR4 and UOR6 username format - #4.2" time="1.41">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "aB1_-" and password "Pass_w0rd"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "aB1_-" with password "Pass_w0rd"..............passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR5, UOR7 and UOR8 password composition - #5.1" time="1.379">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "Three5"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "Username" with password "Three5"..............passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR5, UOR7 and UOR8 password composition - #5.2" time="0.918">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "qwertyuiopAsdfghjk1zxcvbnmqwer"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "Username" with password "qwertyuiopAsdfghjk1zxcvbnmqwer"..passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR5, UOR7 and UOR8 password composition - #5.3" time="0.93">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "Hel1o"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "Username" with password "Hel1o"...............passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR5, UOR7 and UOR8 password composition - #5.4" time="1.401">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "h3Llo"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "Username" with password "h3Llo"...............passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A new user can create an account with valid credentials - UOR5, UOR7 and UOR8 password composition - #5.5" time="1.63">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "gr_6-A"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+And the user is logged in as "Username" with password "gr_6-A"..............passed
+And the user is on the home page............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR2 username length 4 and 31 - #1.1" time="0.271">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Four" and password "Pass_w0rd"..passed
+Then the user should get the alert "Invalid username".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR2 username length 4 and 31 - #1.2" time="0.229">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" and password "Pass_w0rd"..passed
+Then the user should get the alert "Invalid username".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR3 password length 4 and 31 - #2.1" time="0.197">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "Tr3d"..passed
+Then the user should get the alert "Invalid password".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR3 password length 4 and 31 - #2.2" time="0.204">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "adcgjheJssjdhsjncacj4wfksMuscnQ"..passed
+Then the user should get the alert "Invalid password".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR4 and UOR6 username format - #3.1" time="0.207">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "7Here" and password "Pass_w0rd"..passed
+Then the user should get the alert "Invalid username".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR4 and UOR6 username format - #3.2" time="0.204">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Ja#/ck" and password "Pass_w0rd"..passed
+Then the user should get the alert "Invalid username".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR5 and UOR7 password composition - #4.1" time="0.197">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "5Toad"..passed
+Then the user should get the alert "Invalid password".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR5 and UOR7 password composition - #4.2" time="0.23">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "1qwertyuiopasdfghjklzxcvbnmqweR"..passed
+Then the user should get the alert "Invalid password".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR5 and UOR7 password composition - #4.3" time="0.228">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "today"..passed
+Then the user should get the alert "Invalid password".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR5 and UOR7 password composition - #4.4" time="0.225">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "TODAY"..passed
+Then the user should get the alert "Invalid password".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR8 password special characters other than _ and - - #5.1" time="0.198">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "Pass#w0rd"..passed
+Then the user should get the alert "Invalid password".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - UOR8 password special characters other than _ and - - #5.2" time="0.197">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "Pa$sw0rd"..passed
+Then the user should get the alert "Invalid password".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - Blank fields - #6.1" time="0.229">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "" and password "Pass_w0rd"..passed
+Then the user should get the alert "Invalid username".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="Invalid credentials are refused - Blank fields - #6.2" time="0.193">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password ""...passed
+Then the user should get the alert "Invalid password".......................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A second user can register a different username" time="1.457">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+Given an account exists with username "Username" and password "Pass_w0rd"...passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "SecondUsername" and password "Pass_w0rd"..passed
+Then the user should get the alert "Account created successfully"...........passed
+And the browser should go to the login page.................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="A username that is already taken cannot be registered again" time="3.934">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+Given an account exists with username "Username" and password "Pass_w0rd"...passed
+And the user is on the registration page....................................passed
+When the user creates an account with username "Username" and password "Cens0r_d"..passed
+Then the account should not be created......................................passed
+And the user should still be on the registration page.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="The password is hidden while it is typed - #1.1" time="0.131">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user types the password "Pass_w0rd" on the registration page.......passed
+Then the registration password field should hide the password...............passed
+]]></system-out>
+</testcase>
+<testcase classname="Open an account" name="The password is hidden while it is typed - #1.2" time="0.139">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+And the user is on the registration page....................................passed
+When the user types the password "Cens0r_d" on the registration page........passed
+Then the registration password field should hide the password...............passed
+]]></system-out>
+</testcase>
+<testcase classname="View planets and moons" name="A logged in user only sees their own planets and moons - #1.1" time="0.829">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+Given the user is logged in as "Batman" with password "Iamthenight1939".....passed
+When the user is on the home page...........................................passed
+Then the celestial table should show planet "Earth".........................passed
+And the celestial table should show moon "Luna".............................passed
+But the celestial table should not show planet "Mars".......................passed
+And the celestial table should not show moon "Titan"........................passed
+]]></system-out>
+</testcase>
+<testcase classname="View planets and moons" name="A logged in user only sees their own planets and moons - #1.2" time="0.817">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+Given the user is logged in as "Superman" with password "Iamop1938".........passed
+When the user is on the home page...........................................passed
+Then the celestial table should show planet "Mars"..........................passed
+And the celestial table should show moon "Titan"............................passed
+But the celestial table should not show planet "Earth"......................passed
+And the celestial table should not show moon "Luna".........................passed
+]]></system-out>
+</testcase>
+<testcase classname="View planets and moons" name="A logged out user cannot access the home page" time="0.102">
+<system-out><![CDATA[
+Given the Planetarium database has been reset...............................passed
+Given the user is not logged in.............................................passed
+When the user navigates directly to the home page...........................passed
+Then the user should see the login page.....................................passed
+]]></system-out>
+</testcase>
+</testsuite>
