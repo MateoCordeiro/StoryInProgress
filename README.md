@@ -87,7 +87,7 @@ The run opens Chrome and takes about two minutes.
 
 Every run writes:
 
-- `reports/cucumber-report.html`, for people to read
+- `cucumber-report.html`, for people to read
 - `reports/cucumber-report.xml`, JUnit XML for combining with future results
 
 `reports/` is in `.gitignore`. To share a run, copy the report out of `reports/`.
