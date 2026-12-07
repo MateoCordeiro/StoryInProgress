@@ -99,7 +99,6 @@ public class LoginRequirementsSteps {
         driver.get(BASE_URL + "/planetarium");
     }
 
-    // This test fails due to defect in program, or browser caching issue
     @Then("access should be denied")
     public void accessShouldBeDenied() {
         Assertions.assertNotEquals(
@@ -110,7 +109,7 @@ public class LoginRequirementsSteps {
     }
 
     @When("the user restarts the browser without logging out")
-    public void userClosesBrowserAndStartsNewSession() {
+    public void userRestartsBrowserWithoutLoggingOut() {
         String originalTab = driver.getWindowHandle();
 
         // Open a new tab
