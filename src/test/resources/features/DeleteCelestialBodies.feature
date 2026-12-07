@@ -11,11 +11,14 @@ Feature: Delete Planets and Moons
   #first option: Unable to delete a body from another person, Sad path
   Scenario Outline: Unable to delete another person's celestial body
     When the user deletes the <type> named "<name>"
-    Then the deletion should be refused with the alert "Invalid <type> name"
+    And the user checks for a deletion alert
     When the user is not logged in
     And the user is logged in as "<owner>" with password "<ownerPassword>"
     And the user is on the home page
+    # Checked first: did the other user's body survive? (SR2)
     Then the celestial table should show <type> "<name>"
+    # Then: was the user told the delete was refused?
+    And the user should have seen the deletion alert "Invalid <type> name"
     Examples:
       | type   | name  | owner    | ownerPassword |
       | planet | Mars  | Superman | Iamop1938     |
