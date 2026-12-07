@@ -72,7 +72,22 @@ public class DeleteCelestialBodiesSteps {
         boolean deleted=homePage.clicksDelete();
         Assertions.assertTrue(deleted,"Did not delete for some reason");
     }
-    
+
+    @Given("{User} is logged in")
+    public void userLogged(String User){
+        //something else to check for given User?
+        homePage.waitUntilLoaded();
+    }
+    @When("{Name} input belongs to {SecondUser}")
+    public void secondUser(String Name, String SecondUser){
+        //login info for secondUser
+    }
+    @Then ("Alert that deletion attempt failed")
+    public void attemptDeleteOtherUser(){
+        //do deletion attempt in next bracket I think?
+    Assertions.assertNotNull(homePage.readAndAcceptAlert());
+    }
+    //do I add the stuff for logging in as a different person?
 
 
 
