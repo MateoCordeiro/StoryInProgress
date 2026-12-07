@@ -110,15 +110,8 @@ public class LoginRequirementsSteps {
 
     @Then("the user should be redirected to the login page")
     public void userShouldBeRedirectedToLoginPage() {
-        String currentUrl = driver.getCurrentUrl();
-
-        assert currentUrl != null; //this prevents the chance of a null pointer exception
-        Assertions.assertTrue(
-                currentUrl.equals(BASE_URL + "/")
-                        || currentUrl.contains("/login"),
-                "Expected redirection to the login page, but was at: "
-                        + currentUrl
-        );
+        Assertions.assertEquals("Planetarium Login", driver.getTitle(),
+                "Expected the login page, but was at: " + driver.getCurrentUrl());
     }
 
     // Scenario 5: Authenticated access
