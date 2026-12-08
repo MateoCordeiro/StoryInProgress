@@ -11,7 +11,7 @@ A story with a happy-path defect cannot be scored 3 (good) or 4 (exceptional).
 | US1 – Open an account | 3     | Mateo C |
 | US2 – Securely access my account | 3     | David V |
 | US3 – See my planets and moons | 3     | Lewis   |
-| US4 – Add planets and moons |       |         |
+| US4 – Add planets and moons |    1   |  Sathvik   |
 | US5 – Remove planets and moons | 3     | David P |
 
 ---
