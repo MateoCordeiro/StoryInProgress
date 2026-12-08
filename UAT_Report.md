@@ -64,15 +64,15 @@ A story with a happy-path defect cannot be scored 3 (good) or 4 (exceptional).
 
 ## US4 – As a user, I want to add new planets and moons to the Planetarium so I can update my findings
 
-**Score:**
+**Score:** Bad
 
-**Intuitive:**
+**Intuitive:** Selecting Planet or Moon changes the form, and the “Submit Planet” and “Submit Moon” buttons make the action clear. Adding a moon takes more thought because the form asks for the orbited planet’s numeric ID. To add a moon to Earth, the user has to find Earth in the table and enter its ID.
 
-**Easy to use:**
+**Easy to use:**  Adding a planet or moon with a JPEG takes only a few steps. The new row appears in the table and remains after refresh. Creating a body without an image also works. The difficulty comes when an upload fails: submitting a PNG leaves the user on the form with no new row, and submitting a GIF gives no message explaining which file types are accepted.
 
-**Inspires confidence:**
+**Inspires confidence:** Seeing a saved finding after refresh gives the user a way to confirm success. A valid PNG, however, prevents the entire finding from being saved. With no explanation on the page, the user has to check the table to discover that the submission failed. This supported workflow is the reason for the score of 1.
 
-**Pleasing to look at:**
+**Pleasing to look at:** The star-field background and planet images fit the purpose of the app. The creation controls are grouped directly above the results table, which makes it easy to see where a new entry should appear. The small buttons and closely spaced creation and deletion controls make the form harder to scan.
 
 ---
 
