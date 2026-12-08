@@ -29,6 +29,14 @@ Feature: Login Requirements
     Then access should be denied
     And the user should be redirected to the login page
 
+  #failure: directs user to the null user page after restarting tab or browser
+  Scenario: User must log in again after closing the browser
+    Given the user is logged in as "Batman" with password "Iamthenight1939"
+    When the user restarts the browser without logging out
+    And the user attempts to access the Planetarium home page
+    Then access should be denied
+    And the user should be redirected to the login page
+
   # user story 2
   Scenario: Authenticated user should access the Planetarium home page
     Given the user is logged in as "Batman" with password "Iamthenight1939"

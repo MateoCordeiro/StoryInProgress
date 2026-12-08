@@ -11,8 +11,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 // US5: step definitions for DeleteCelestialBodies.feature
 // Logging in, resetting the database and checking the table reuse the steps in CommonSteps and ViewCelestialBodiesSteps.
 public class DeleteCelestialBodiesSteps {
-
-    // Adds a body to delete later. A new moon orbits the seed planet Earth.
+    private String deletionAlert;
+    // Adds a body to delete later. A new moon orbits   the seed planet Earth.
     @Given("the user has added a {word} named {string}")
     public void the_user_has_added_a_body(String type, String name) {
         switch (type) {

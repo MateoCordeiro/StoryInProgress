@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WindowType;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -98,7 +99,6 @@ public class LoginRequirementsSteps {
         driver.get(BASE_URL + "/planetarium");
     }
 
-    // This test fails due to defect in program, or browser caching issue
     @Then("access should be denied")
     public void accessShouldBeDenied() {
         Assertions.assertNotEquals(
@@ -108,17 +108,28 @@ public class LoginRequirementsSteps {
         );
     }
 
+    @When("the user restarts the browser without logging out")
+    public void userRestartsBrowserWithoutLoggingOut() {
+        String originalTab = driver.getWindowHandle();
+
+        // Open a new tab
+        driver.switchTo().newWindow(WindowType.TAB);
+
+        // Switch to the new tab
+        String newTab = driver.getWindowHandle();
+
+        // Close the original tab
+        driver.switchTo().window(originalTab);
+        driver.close();
+
+        // Return focus to the new tab
+        driver.switchTo().window(newTab);
+    }
+
     @Then("the user should be redirected to the login page")
     public void userShouldBeRedirectedToLoginPage() {
-        String currentUrl = driver.getCurrentUrl();
-
-        assert currentUrl != null; //this prevents the chance of a null pointer exception
-        Assertions.assertTrue(
-                currentUrl.equals(BASE_URL + "/")
-                        || currentUrl.contains("/login"),
-                "Expected redirection to the login page, but was at: "
-                        + currentUrl
-        );
+        Assertions.assertEquals("Planetarium Login", driver.getTitle(),
+                "Expected the login page, but was at: " + driver.getCurrentUrl());
     }
 
     // Scenario 5: Authenticated access
