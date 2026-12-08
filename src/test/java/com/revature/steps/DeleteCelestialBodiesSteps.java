@@ -43,15 +43,4 @@ public class DeleteCelestialBodiesSteps {
     public void the_deletion_should_be_refused(String expectedAlert) {
         assertEquals(expectedAlert, homePage.readAndAcceptAlert(), "The deletion was not refused");
     }
-
-    // Reads and closes any alert right away, so the scenario can log out and check the owner's table
-    @When("the user checks for a deletion alert")
-    public void the_user_checks_for_a_deletion_alert() {
-        deletionAlert = homePage.readAndAcceptAlert();
-    }
-
-    @Then("the user should have seen the deletion alert {string}")
-    public void the_user_should_have_seen_the_deletion_alert(String expectedAlert) {
-        assertEquals(expectedAlert, deletionAlert, "No refusal alert was shown for the delete");
-    }
 }
