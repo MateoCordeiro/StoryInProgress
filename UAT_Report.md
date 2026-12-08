@@ -6,13 +6,13 @@ Each User Story is scored and justified in a paragraph covering the four UAT que
 **Scoring:** 1 = bad · 2 = ok · 3 = good · 4 = exceptional
 A story with a happy-path defect cannot be scored 3 (good) or 4 (exceptional).
 
-| User Story | Score | Tester |
-|---|---|---|
-| US1 – Open an account | 3| Mateo C|
-| US2 – Securely access my account | 3 | David V|
-| US3 – See my planets and moons | 3 | Lewis |
-| US4 – Add planets and moons | | |
-| US5 – Remove planets and moons | | |
+| User Story | Score | Tester  |
+|---|-------|---------|
+| US1 – Open an account | 3     | Mateo C |
+| US2 – Securely access my account | 3     | David V |
+| US3 – See my planets and moons | 3     | Lewis   |
+| US4 – Add planets and moons |    1   |  Sathvik   |
+| US5 – Remove planets and moons | 3     | David P |
 
 ---
 
@@ -78,12 +78,14 @@ A story with a happy-path defect cannot be scored 3 (good) or 4 (exceptional).
 
 ## US5 – As a user, I want to remove planets and moons from the Planetarium so I can correct my findings
 
-**Score:**
+**Score:** 3(Good)
 
-**Intuitive:**
+**Intuitive:** The design of the function is simple to look at, being one text input bar at the top of the homepage with the default text saying "name for celestial body to be deleted" and an option tag detailing whether the object being deleted is a planet or moon.There being only one text field to work with also makes it more easily understandable what the various elements in the delete bar do in relation to a delete function.
 
-**Easy to use:**
+**Easy to use:** The application is also incredibly easy to use, with there only being a single text field to fill in and the options between planet and moon also being the same options used for adding a planet or moon, meaning that anyone who can figure out how to differentiate between adding a moon and a planet can also figure out how to handle deleting those objects types. Furthermore, the system does give alerts if you attempt to delete an object if an object of the given type doesn't exist, meaning if a user attempts to delete an existing object but give the wrong type, then they would be alerted an object with the name of the appropriate type did not exist, cluing the user in to check for the proper type prior to deletion.
 
-**Inspires confidence:**
+**Inspires confidence:** The application covers most use cases for the deleting an object from the system and offers sufficient protection against most user defects (deleting wrong type, deleting a nonexistant object, deleting a moon from a planet, deleting all moons when the planet is deleted, deleting a planet as a different user). However, there is an issue where a user can delete a moon from a planet even if they are a different user than the on who added it, meaning that users can affect some data of other users, making there be a potential issue of confidence in the authorization protections of the data in the application.
 
-**Pleasing to look at:**
+**Pleasing to look at:** The application is easy to parse data within,  however it is a relatively simple visual which could be seen as boring to some people.
+
+**Test Findings:** There was one issue with the test cases ran here where it turned out a user could send a request to delete a moon and it would be deleted from the system, even if the user making the deletion attempt wasn't the one who initially created the moon being deleted. This issue is a high severity defect as ir\t violates the idea of only authorized users making changes to data they are responsible for, and is of a high priority since this is an issue that can effect general operation of the application for users/ 
