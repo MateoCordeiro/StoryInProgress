@@ -8,8 +8,8 @@ Automated and manual test suite for the **Planetarium** web app, built by team S
 |---|---|
 | **RTM (live)** | [StoryInProgress RTM Google Sheet](https://docs.google.com/spreadsheets/d/1A3d8I7hInF4GlkajFPbR1SQylui9HUTxdpojQz2HAfw/edit?usp=sharing): user stories, requirements, story-to-requirement map, test data |
 | **Jira (live)** | Project **StoryInProgress** (key `KAN`) on `lewifig.atlassian.net`: epics, stories, subtasks and defect reports |
-| **Jira snapshot** | [JIRA_SNAPSHOT.md](JIRA_SNAPSHOT.md): a dated copy of the board, with every story's status and every defect report in full. The date is at the top of the file. The live board is the real copy. |
-| **UAT report** | [UAT_Report.md](UAT_Report.md) |
+| **Jira snapshot** | [JIRA_SNAPSHOT.md](docs/sprint-1/JIRA_SNAPSHOT.md): a dated copy of the board, with every story's status and every defect report in full. The date is at the top of the file. The live board is the real copy. |
+| **UAT report** | [UAT_Report.md](docs/sprint-1/UAT_Report.md) |
 | **Saved system test report** | [cucumber-report.html](cucumber-report.html) |
 
 ## About
@@ -36,12 +36,14 @@ The security checks that can only be done at the API level (SR1 server responses
 - **Build:** Maven
 - **Test frameworks:** Cucumber 8.1.0 (Gherkin feature files, on the JUnit Platform), JUnit 6.1.3
 - **Browser automation:** Selenium 4.54.0 with ChromeDriver, using the Page Object Model
-- **Other libraries:** Jackson databind 3.3.0
+- **App (src/main):** Javalin 6.1.3, SQLite JDBC 3.45.2.0, Jackson databind 2.13.4, SLF4J Simple 2.0.10
 - **Tools:** Jira (board and defect reports), Google Sheets (RTM), GitHub (pull requests), IntelliJ IDEA
 
 ## Project Structure
 
 ```
+src/main/java/                 Planetarium app source, copied from the trainer's Project 2
+src/main/resources/            app pages and images, copied from the trainer's Project 2
 src/test/java/com/revature/
   TestRunner.java          one runner for the whole suite; starts and quits Chrome
   pom/                     page objects: LoginPage, RegistrationPage, HomePage
@@ -49,8 +51,10 @@ src/test/java/com/revature/
 src/test/resources/
   features/                one .feature file per user story
   images/                  sample.jpg, sample.png, sample.gif for the image upload tests
-UAT_Report.md              user acceptance testing scores and write-ups
-JIRA_SNAPSHOT.md           dated copy of the Jira board and defect reports
+docs/sprint-1/
+  UAT_Report.md            user acceptance testing scores and write-ups
+  JIRA_SNAPSHOT.md         dated copy of the Jira board and defect reports
+docs/sprint-2/             Sprint 2 documents (placeholder)
 StoryInProgress-RTM.xlsx   old RTM snapshot (2026-11-17). Use the Google Sheet instead.
 ```
 
@@ -112,7 +116,11 @@ The Planetarium has intentional defects, so some failures are the result we want
 | US5 delete another user's moon (Titan) | Real defect (SR2): logged in as Batman, deleting Superman's moon Titan works, and Titan is gone from Superman's account | To be filed |
 | US4 GIF image, planet and moon | The GIF is refused correctly, but the page shows no message, and the test expects one | Team decision pending |
 
-Defects found by manual security testing are in Jira too (for example KAN-61, SR2: reading another user's planets and moons through the API). Every defect report, with its security write-up, is copied into [JIRA_SNAPSHOT.md](JIRA_SNAPSHOT.md).
+Defects found by manual security testing are in Jira too (for example KAN-61, SR2: reading another user's planets and moons through the API). Every defect report, with its security write-up, is copied into [JIRA_SNAPSHOT.md](docs/sprint-1/JIRA_SNAPSHOT.md).
+
+## Sprint 2
+
+The Planetarium app source now lives in `src/main`, copied unchanged from the trainer's Project 2. Repository and service tests will be added later in Sprint 2.
 
 ## Branch Naming Convention
 
