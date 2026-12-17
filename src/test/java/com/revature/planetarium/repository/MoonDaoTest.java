@@ -149,4 +149,20 @@ class MoonDaoTest extends RepositoryTestBase {
         assertNotNull(moons, "Expected an empty list, not null");
         assertTrue(moons.isEmpty(), "Expected no moons for planet " + planetId);
     }
+
+
+    //maybe delete the given default information?
+    @ParameterizedTest(name ="deleteMoon({}) removes planet from list")
+    @DisplayName("deleteMoon returns true, no Moon detected in list after")
+    void deleteMoonRemovesMoonfromPlanetarium(String moonName) throws SQLException {//implementations for deleting planet
+        //act, catch in case of failure/sql exception
+        boolean removeSolution=moonDao.deleteMoon(moonName);
+        //maybe run a check to see if moon exists in the system after running deletion
+        assertTrue(removeSolution,"Expected boolean true from deletion");
+
+    }
+
+
+
+
 }

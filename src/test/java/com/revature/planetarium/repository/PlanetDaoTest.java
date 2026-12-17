@@ -1,11 +1,5 @@
 package com.revature.planetarium.repository;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,11 +9,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import com.revature.planetarium.entities.Planet;
 import com.revature.planetarium.repository.planet.PlanetDao;
 import com.revature.planetarium.repository.planet.PlanetDaoImp;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /*
  * KAN-76: Repository integration tests for PlanetDao.readPlanet and
@@ -146,4 +143,45 @@ class PlanetDaoTest extends RepositoryTestBase {
         assertNotNull(planets, "Expected an empty list, not null");
         assertTrue(planets.isEmpty(), "Expected no planets for owner " + ownerId);
     }
+
+    @Test()
+    @DisplayName("deletePlanet:delete a planet and have it not seen here")
+    void deletePlanetRemovesPlanetFromSystem(String planetName) throws SQLException{//use test scenario for given item?
+
+        boolean planetGone=planetDao.deletePlanet(planetName);//decide if testing for presets?
+        assertTrue(planetGone,"Expected planet deleted");
+    }
+
+
+    @ParameterizedTest()
+    @CsvSource({
+            "Planet1",
+            "Planet2",
+            "Planet3",
+    })
+    @DisplayName("deletePlanet: planet to be deleted not found within DAO")
+    void deletePlanetNotFound(String name) throws SQLException{
+        //check for if it was there at all
+        try{
+            boolean didDelete=planetDao.deletePlanet(name);
+            fail("Did delete a given object, that should not have happened here");
+        assertFalse(didDelete,"didnt delete the given object");
+        //maybe fail instead if getting here?
+        }
+        catch(SQLException e){
+            Optional<Planet> itemInQuestion=planetDao.readPlanet(name);
+            assertNull(itemInQuestion,"Planet was found in the planetarium, delete failed for a different reason");
+        }
+    }
+
+
+    @Test()
+    @DisplayName("deletePlanet:planet to be deleted still in DAO after successful deletion attempt")
+    void deletePlanetStillThere(String name)throws SQLException{
+        boolean deletedCheck=planetDao.deletePlanet(name);
+        assertTrue(deletedCheck,"unable to delete for some reason");
+        Optional<Planet> itemToCheck=planetDao.readPlanet(name);
+        assertNull(itemToCheck,"Item was present in the given DAO after a successful delete attempt");
+    }
+    
 }
