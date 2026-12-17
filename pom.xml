@@ -50,8 +50,6 @@
             <version>5.25.0</version>
             <scope>test</scope>
         </dependency>
-        <!-- REST Assured 7 ships without a path engine or Groovy: json-path-jayway evaluates
-             body(..) paths with Jayway JsonPath (com.jayway.jsonpath:json-path) -->
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
