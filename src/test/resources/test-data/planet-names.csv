@@ -1,0 +1,20 @@
+value,valid,reason
+"",false,POR1 boundary 0 chars empty
+A,true,POR1 boundary min 1 char
+123456789012345678901234567890,true,POR1 boundary max 30 chars
+1234567890123456789012345678901,false,POR1 boundary 31 chars above max
+"aB2 A_-b",true,POR2 allowed letters digits space _ and -
+"Nova 7",true,POR2 allowed space
+Nova_7,true,POR2 allowed underscore
+Nova-7,true,POR2 allowed dash
+Nova#7,false,POR2 invalid char #
+Nova!7,false,POR2 invalid char !
+Nova.7,false,POR2 invalid char .
+Nova/7,false,POR2 invalid char /
+Nova@7,false,POR2 invalid char @
+"Nova,7",false,POR2 invalid char comma
+Earth,false,reserved seed name
+Mars,false,reserved seed name
+earth,true,case variant of reserved name
+EARTH,true,case variant of reserved name
+mars,true,case variant of reserved name
