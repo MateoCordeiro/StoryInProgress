@@ -1,0 +1,20 @@
+value,valid,reason
+"",false,MOR1 boundary 0 chars empty
+B,true,MOR1 boundary min 1 char
+123456789012345678901234567890,true,MOR1 boundary max 30 chars
+1234567890123456789012345678901,false,MOR1 boundary 31 chars above max
+"mO7 M_-n",true,MOR2 allowed letters digits space _ and -
+"Nova Minor",true,MOR2 allowed space
+Nova_Minor,true,MOR2 allowed underscore
+Nova-Minor,true,MOR2 allowed dash
+Nova#7,false,MOR2 invalid char #
+Nova!7,false,MOR2 invalid char !
+Nova.7,false,MOR2 invalid char .
+Nova/7,false,MOR2 invalid char /
+Nova@7,false,MOR2 invalid char @
+"Nova,7",false,MOR2 invalid char comma
+Luna,false,reserved seed name
+Titan,false,reserved seed name
+luna,true,case variant of reserved name
+LUNA,true,case variant of reserved name
+titan,true,case variant of reserved name

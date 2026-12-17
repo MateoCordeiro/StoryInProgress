@@ -1,0 +1,17 @@
+value,valid,reason
+Four,false,UOR2 boundary 4 chars below min
+Three,true,UOR2 boundary min 5 chars
+a23456789123456789123456789123,true,UOR2 boundary max 30 chars
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,false,UOR2 boundary 31 chars above max
+First,true,UOR4 starts with letter
+7Here,false,UOR4 starts with digit
+_Here,false,UOR4 starts with underscore
+aB1_-,true,UOR6 allowed letters digits _ and -
+User_name,true,UOR6 allowed underscore
+User-name,true,UOR6 allowed dash
+Ja#/ck,false,UOR6 special chars # and /
+Ja$ck,false,UOR6 special char $
+"Bat man",false,UOR6 space not allowed
+Batman,false,UOR1 taken by seed user
+Superman,false,UOR1 taken by seed user
+"",false,SR1 empty username
