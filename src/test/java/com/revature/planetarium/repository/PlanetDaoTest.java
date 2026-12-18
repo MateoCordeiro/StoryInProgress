@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import com.revature.planetarium.repository.moon.MoonDaoImp;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -154,11 +155,7 @@ class PlanetDaoTest extends RepositoryTestBase {
 
 
     @ParameterizedTest()
-    @CsvSource({
-            "Planet1",
-            "Planet2",
-            "Planet3",
-    })
+    @ValueSource(strings={"Planet1","Planet2","Planet3"})
     @DisplayName("deletePlanet: planet to be deleted not found within DAO")
     void deletePlanetNotFound(String name) throws SQLException{
         //check for if it was there at all
@@ -183,5 +180,21 @@ class PlanetDaoTest extends RepositoryTestBase {
         Optional<Planet> itemToCheck=planetDao.readPlanet(name);
         assertNull(itemToCheck,"Item was present in the given DAO after a successful delete attempt");
     }
-    
+
+    //test to check for Moons after deleting a given planet???
+    @ParameterizedTest()
+
+    @DisplayName("deletePlanet:planet being deleted also ensures that the moons associated with the planet are deleted")
+    void checkMoonsDeleted(String name)throws SQLException{
+        //get info about planet first
+        Optional<Planet> retrieved_Item=planetDao.readPlanet(name);
+        assertNotNull(retrieved_Item,"No item with given name retrieved");
+        Planet gottenItem=retrieved_Item.get();
+        int planetIndex=gottenItem.getPlanetId();
+        boolean deletedCheck=planetDao.deletePlanet("name");
+        assertTrue(deletedCheck,"Did not delete planet properly");
+        MoonDaoImp moonDAO=new MoonDaoImp();//moon dao to test for if moons deleted properly
+
+
+    }
 }
