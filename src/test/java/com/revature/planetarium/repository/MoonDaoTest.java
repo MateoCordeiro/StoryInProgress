@@ -1,11 +1,5 @@
 package com.revature.planetarium.repository;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +14,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 import com.revature.planetarium.entities.Moon;
 import com.revature.planetarium.repository.moon.MoonDao;
 import com.revature.planetarium.repository.moon.MoonDaoImp;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /*
  * KAN-77: Repository integration tests for MoonDao.readMoon and
@@ -159,7 +155,9 @@ class MoonDaoTest extends RepositoryTestBase {
         boolean removeSolution=moonDao.deleteMoon(moonName);
         //maybe run a check to see if moon exists in the system after running deletion
         assertTrue(removeSolution,"Expected boolean true from deletion");
-
+        //check if moon in planetarium
+        Optional<Moon> isPresent=moonDao.readMoon(moonName);
+        assertNull(isPresent.get(),"Moon is still present in the planetarium");
     }
 
 

@@ -118,4 +118,16 @@ class MoonServiceTest {
         // Assert
         assertEquals("db down", thrown.getMessage());
     }
+    //Call for the given  moon deletion gives the proper sqlException?
+    @Test
+    @DisplayName("deleteMoon: DAO SQLException becomes MoonFail saying moon delete failed")
+    void deleteMoon_daoThrows_throwsMoonfail() throws SQLException{
+        when(moonDao.deleteMoon("Luna")).thenThrow(new SQLException(""));//mocks for luna as an error there to test for moon fail
+
+        MoonFail thrown=assertThrows(MoonFail.class,()->moonService.deleteMoon("Luna"));
+
+        assertEquals("Moon delete failed, please try again",thrown.getMessage());//this is the message for the SQL exception
+    }
+    //check for how the deletion works with the service
+    
 }

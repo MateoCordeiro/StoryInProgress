@@ -195,6 +195,5 @@ class PlanetDaoTest extends RepositoryTestBase {
         assertTrue(deletedCheck,"Did not delete planet properly");
         MoonDaoImp moonDAO=new MoonDaoImp();//moon dao to test for if moons deleted properly
 
-
     }
 }
