@@ -27,9 +27,9 @@ import com.revature.planetarium.repository.user.UserDaoImp;
  * Seed data: users Batman (id 1), Superman (id 2).
  *
  * users table constraints (setup-reset.sql):
- *   username unique, 5-30 chars, starts with a letter, only [a-zA-Z0-9-]
+ *   username unique, 5-30 chars, starts with a letter, only [a-zA-Z0-9_-]
  *   password 5-30 chars, at least one lowercase, uppercase and digit,
- *            starts with a letter, only [a-zA-Z0-9-]
+ *            starts with a letter, only [a-zA-Z0-9_-]
  *
  * Every negative case breaks exactly one rule; the other field stays valid.
  */
