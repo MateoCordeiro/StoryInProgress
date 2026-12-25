@@ -129,5 +129,17 @@ class MoonServiceTest {
         assertEquals("Moon delete failed, please try again",thrown.getMessage());//this is the message for the SQL exception
     }
     //check for how the deletion works with the service
-    
+    @Test
+    @DisplayName("deleteMoon:Moonfail returned saying it failed to delete moon")
+    void deleteMoon_daoThrows_moonFail() throws SQLException{
+        when(moonDao.deleteMoon("Luna")).thenReturn(false);
+        MoonFail thrown=assertThrows(MoonFail.class,()->moonService.deleteMoon("Luna"));
+        assertEquals("Could not delete the moon", thrown.getMessage());
+    }
+    @Test
+    @DisplayName("deleteMoon:works succesfully")
+    void deleteMoon_moonDAO_okay()throws SQLException{
+        when(moonDao.deleteMoon("Luna")).thenReturn(true);
+        assertTrue(moonService.deleteMoon("Luna"),"MoonService did not reutrn true when DAO delete was true");
+    }
 }

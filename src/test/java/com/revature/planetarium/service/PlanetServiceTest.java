@@ -116,4 +116,25 @@ class PlanetServiceTest {
         // Assert
         assertEquals("There was an error trying to find your planets", thrown.getMessage());
     }
+    @Test
+    @DisplayName("deletePlanet: DAO deletes properly:Happy path for test")
+    void deletePlanet_daoSuccessful() throws SQLException{
+        //mock the process for deleting planet, planetDao.deletePlanet,planet
+        when(planetDao.deletePlanet("Earth")).thenReturn(true);
+
+    }
+
+    @Test
+    @DisplayName("deletePlanet:ThrowsSQLException")
+    void deletePlanet_ThrowsSQLException() throws SQLException{
+        
+    }
+
+    @Test
+    @DisplayName("deletePlanet: Reutrns Invalid Planet Name when nothing in user id")
+    void deletePlanet_Invalid_When_NothingOwnedByUser() throws SQLException{
+        when(planetDao.readPlanetsByOwner(2)).thenReturn(new ArrayList<>());
+        PlanetFail thrown=assertThrows(PlanetFail.class,()->planetService.deletePlanet(2,"Luna"));
+        assertEquals("Invalid planet name",thrown.getMessage());
+    }
 }
