@@ -150,12 +150,11 @@ class PlanetServiceTest {
     @Test
     @DisplayName("deletePlanet:Returns PlanetFail if planet unowned")
     void deletePlanet_unownedPlanet_throws_PlanetFail() throws SQLException{
-        when(planetDao.deletePlanet("Earth")).thenReturn(false);//this is for the deletePlanet action to be true
         ArrayList<Planet> dummyItems=new ArrayList<>();
         Planet itemTester=new Planet(1,"Earth",1);
         dummyItems.add(itemTester);
-        when(planetDao.readPlanetsByOwner(1)).thenReturn(dummyItems);
-        PlanetFail thrown=assertThrows(PlanetFail.class,()->planetService.deletePlanet(2,"Mars"));
+        when(planetDao.readPlanetsByOwner(2)).thenReturn(dummyItems);
+        PlanetFail thrown=assertThrows(PlanetFail.class,()->planetService.deletePlanet(2,"Earth"));
         assertEquals("Invalid planet name",thrown.getMessage());
     }
 }
