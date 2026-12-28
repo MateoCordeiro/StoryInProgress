@@ -195,7 +195,7 @@ class PlanetDaoTest extends RepositoryTestBase {
         //check here for given List
         MoonDaoImp moonDao=new MoonDaoImp();//for checking moons
        List<Moon> moonsExist=moonDao.readMoonsByPlanet(planet);
-       assertNotNull(moonsExist,"Moons still exist in the planetarium after planet deleted them");
+       assertTrue(moonsExist.isEmpty(),"Moons still exist in the planetarium after planet deleted them");
     }
 
     //seperate Test to check whether or not the moons were deleted?
