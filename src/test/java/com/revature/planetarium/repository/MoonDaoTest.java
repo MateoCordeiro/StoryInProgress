@@ -1,14 +1,9 @@
 package com.revature.planetarium.repository;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -20,6 +15,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 import com.revature.planetarium.entities.Moon;
 import com.revature.planetarium.repository.moon.MoonDao;
 import com.revature.planetarium.repository.moon.MoonDaoImp;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /*
  * KAN-77: Repository integration tests for MoonDao.readMoon and
@@ -149,4 +146,29 @@ class MoonDaoTest extends RepositoryTestBase {
         assertNotNull(moons, "Expected an empty list, not null");
         assertTrue(moons.isEmpty(), "Expected no moons for planet " + planetId);
     }
+
+
+    //maybe delete the given default information?
+    @Test
+    @DisplayName("deleteMoon returns true, no Moon detected in list after")
+    void deleteMoonRemovesMoonfromPlanetarium() throws SQLException {//implementations for deleting planet
+        //act, catch in case of failure/sql exception
+        boolean removeSolution=moonDao.deleteMoon("Luna");
+        //maybe run a check to see if moon exists in the system after running deletion
+        assertTrue(removeSolution,"Expected boolean true from deletion");
+        //check if moon in planetarium
+        Optional<Moon> isPresent=moonDao.readMoon("Luna");
+        assertThrows(NoSuchElementException.class, isPresent::orElseThrow,"Moon is still present in the planetarium");
+    }
+    //delete that doesnt work?
+    @Test
+    @DisplayName("deleteMoon returns false where moon cannot be deleted")
+    void deleteMoonFalse() throws SQLException{
+        boolean removeSolution=moonDao.deleteMoon("Lunitari");
+        assertFalse(removeSolution,"returned true on deletion despite not being present");
+    }
+
+
+
+
 }

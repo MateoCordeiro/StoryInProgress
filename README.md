@@ -96,6 +96,33 @@ Every run writes:
 
 `reports/` is in `.gitignore`. To share a run, copy the report out of `reports/`.
 
+### Sprint 2: Repository, service and API tests
+
+These are JUnit tests and don't need Chrome. Run them from the repo root:
+
+| Layer | Command | Needs the app? | Expected result |
+|---|---|---|---|
+| Repository | `mvn test -Dtest='*DaoTest'` | No | 74 pass |
+| Service | `mvn test -Dtest='*ServiceTest'` | No | 69 pass, 19 fail on purpose |
+| API | `mvn test -Dtest='*ApiTest'` | Yes, on port 8080 with `--environment test` (see step 1) | 100 pass, 10 fail on purpose |
+| All three layers | `mvn test -Dtest='*DaoTest,*ServiceTest,*ApiTest'` | Yes, for the API tests | 243 pass, 29 fail on purpose |
+
+- A plain `mvn test` also runs `TestRunner` (Cucumber), which needs Chrome, and `TestDataFilesTest`, which checks that the shared CSV files parse.
+- The failing tests are known defects. The "Sprint 2 Matrix" tab of the RTM lists them with their Jira keys.
+
+To run all three layers and build the HTML report, even when tests fail:
+
+```
+mvn test -Dtest='*DaoTest,*ServiceTest,*ApiTest' -Dmaven.test.failure.ignore=true surefire-report:report-only
+```
+
+The run writes:
+
+- `target/reports/surefire.html`, for people to read. To share it, copy the whole `target/reports/` folder, which holds its styling.
+- `target/surefire-reports/TEST-*.xml`, one JUnit XML file per test class
+
+The HTML report covers every XML file in `target/surefire-reports/`, including ones left from earlier runs. For a report of only the current run, use `mvn clean test ...` instead of `mvn test ...`.
+
 ## Test Results (2026-12-07)
 
 Full suite on `main` (after PR #11): **84 tests, 79 pass, 5 fail.** The HTML and XML reports agree.
@@ -120,7 +147,7 @@ Defects found by manual security testing are in Jira too (for example KAN-61, SR
 
 ## Sprint 2
 
-The Planetarium app source now lives in `src/main`, copied unchanged from the trainer's Project 2. Repository and service tests will be added later in Sprint 2.
+The Planetarium app source now lives in `src/main`, copied unchanged from the trainer's Project 2. The repository, service and API tests run against it; see [Running the Tests](#sprint-2-repository-service-and-api-tests).
 
 ## Branch Naming Convention
 
