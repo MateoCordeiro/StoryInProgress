@@ -116,4 +116,45 @@ class PlanetServiceTest {
         // Assert
         assertEquals("There was an error trying to find your planets", thrown.getMessage());
     }
+    @Test
+    @DisplayName("deletePlanet: DAO deletes properly:Happy path for test")
+    void deletePlanet_daoSuccessful() throws SQLException{
+        //mock the process for deleting planet, planetDao.deletePlanet,planet
+        when(planetDao.deletePlanet("Earth")).thenReturn(true);//this is for the deletePlanet action to be true
+        ArrayList<Planet> dummyItems=new ArrayList<>();
+        Planet itemTester=new Planet(1,"Earth",1);
+        dummyItems.add(itemTester);
+        when(planetDao.readPlanetsByOwner(1)).thenReturn(dummyItems);
+        boolean value=planetService.deletePlanet(1,"Earth");
+        assertTrue(value,"Did not complete happy path for service deletion");
+    }
+
+    @Test
+    @DisplayName("deletePlanet:ThrowsSQLException")
+    void deletePlanet_ThrowsSQLException() throws SQLException{
+        when(planetDao.readPlanetsByOwner(2)).thenThrow(new SQLException("error in reading table"));
+
+        PlanetFail thrown=assertThrows(PlanetFail.class,()->planetService.deletePlanet(2,"Earth"));
+
+        assertEquals("Planet delete failed",thrown.getMessage());
+    }
+
+    @Test
+    @DisplayName("deletePlanet: Reutrns Invalid Planet Name when nothing in user id")
+    void deletePlanet_Invalid_When_NothingOwnedByUser() throws SQLException{
+        when(planetDao.readPlanetsByOwner(2)).thenReturn(new ArrayList<>());//should be empty
+        PlanetFail thrown=assertThrows(PlanetFail.class,()->planetService.deletePlanet(2,"Luna"));
+        assertEquals("Invalid planet name",thrown.getMessage());
+    }
+
+    @Test
+    @DisplayName("deletePlanet:Returns PlanetFail if planet unowned")
+    void deletePlanet_unownedPlanet_throws_PlanetFail() throws SQLException{
+        ArrayList<Planet> dummyItems=new ArrayList<>();
+        Planet itemTester=new Planet(1,"Earth",1);
+        dummyItems.add(itemTester);
+        when(planetDao.readPlanetsByOwner(2)).thenReturn(dummyItems);
+        PlanetFail thrown=assertThrows(PlanetFail.class,()->planetService.deletePlanet(2,"Earth"));
+        assertEquals("Invalid planet name",thrown.getMessage());
+    }
 }
