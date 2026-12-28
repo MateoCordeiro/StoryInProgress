@@ -474,7 +474,7 @@ class AuthenticationApiTest extends ApiTestBase {
     }
 
     // Demonstrates bug found in previous testing, now available for regression testing
-    // This bug is tied to KAN-85 (Login as Null user) in Jira
+    // This bug is tied to KAN-65 (Login as Null user) in Jira
     // This test checks whether the application properly handles a previously authenticated session
     // when the client no longer has its user identity stored in sessionStorage (such as after closing
     // and reopening the browser). Although the server may still recognize the existing session cookie,
@@ -484,7 +484,7 @@ class AuthenticationApiTest extends ApiTestBase {
     // authentication state.
 
     @Test
-    @DisplayName("KAN-85 (known defect) GET /planetarium with missing user identity must not display null user")
+    @DisplayName("KAN-65 (known defect) GET /planetarium with missing user identity must not display null user")
     void authentication_missingUserIdentity_doesNotDisplayNullUser() {
 
         // Arrange

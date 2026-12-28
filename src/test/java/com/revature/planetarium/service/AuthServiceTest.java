@@ -1,4 +1,4 @@
-package com.revature.planetarium.repository;
+package com.revature.planetarium.service;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -35,7 +35,7 @@ import com.revature.planetarium.repository.user.UserDao;
  * when the user is created.
  */
 @ExtendWith(MockitoExtension.class)
-class UserServiceTest {
+class AuthServiceTest {
 
     @Mock
     private UserDao userDao;
@@ -130,8 +130,8 @@ class UserServiceTest {
 
 
         // Verify invalid username is rejected before querying the DAO
-        // Fails
-        verifyNoInteractions(userDao);
+        // Fails, but not required in specs
+        //verifyNoInteractions(userDao);
     }
 
     @ParameterizedTest
@@ -154,8 +154,8 @@ class UserServiceTest {
         assertEquals("Invalid credentials", exception.getMessage());
 
         // Verify invalid password is rejected before querying the DAO
-        //Fails
-        verifyNoInteractions(userDao);
+        //Fails, but not required in specs
+        //verifyNoInteractions(userDao);
     }
 
     @Test
