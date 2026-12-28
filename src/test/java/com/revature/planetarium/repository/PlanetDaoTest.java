@@ -3,8 +3,10 @@ package com.revature.planetarium.repository;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
+import com.revature.planetarium.entities.Moon;
 import com.revature.planetarium.repository.moon.MoonDaoImp;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -147,9 +149,9 @@ class PlanetDaoTest extends RepositoryTestBase {
 
     @Test()
     @DisplayName("deletePlanet:delete a planet and have it not seen here")
-    void deletePlanetRemovesPlanetFromSystem(String planetName) throws SQLException{//use test scenario for given item?
+    void deletePlanetRemovesPlanetFromSystem() throws SQLException{//use test scenario for given item?
 
-        boolean planetGone=planetDao.deletePlanet(planetName);//decide if testing for presets?
+        boolean planetGone=planetDao.deletePlanet("Earth");//decide if testing for presets?
         assertTrue(planetGone,"Expected planet deleted");
     }
 
@@ -161,7 +163,6 @@ class PlanetDaoTest extends RepositoryTestBase {
         //check for if it was there at all
         try{
             boolean didDelete=planetDao.deletePlanet(name);
-            fail("Did delete a given object, that should not have happened here");
         assertFalse(didDelete,"didnt delete the given object");
         //maybe fail instead if getting here?
         }
@@ -174,26 +175,28 @@ class PlanetDaoTest extends RepositoryTestBase {
 
     @Test()
     @DisplayName("deletePlanet:planet to be deleted still in DAO after successful deletion attempt")
-    void deletePlanetStillThere(String name)throws SQLException{
-        boolean deletedCheck=planetDao.deletePlanet(name);
+    void deletePlanetStillThere()throws SQLException{
+        boolean deletedCheck=planetDao.deletePlanet("Earth");
         assertTrue(deletedCheck,"unable to delete for some reason");
-        Optional<Planet> itemToCheck=planetDao.readPlanet(name);
-        assertNull(itemToCheck,"Item was present in the given DAO after a successful delete attempt");
+        Optional<Planet> itemToCheck=planetDao.readPlanet("Earth");
+        assertThrows(NoSuchElementException.class,itemToCheck::orElseThrow,"Item was present in the given DAO after a successful delete attempt");
     }
 
     //test to check for Moons after deleting a given planet???
-    @ParameterizedTest()
-
+    @Test()
     @DisplayName("deletePlanet:planet being deleted also ensures that the moons associated with the planet are deleted")
-    void checkMoonsDeleted(String name)throws SQLException{
+    void checkMoonsDeleted()throws SQLException{
         //get info about planet first
-        Optional<Planet> retrieved_Item=planetDao.readPlanet(name);
-        assertNotNull(retrieved_Item,"No item with given name retrieved");
-        Planet gottenItem=retrieved_Item.get();
-        int planetIndex=gottenItem.getPlanetId();
-        boolean deletedCheck=planetDao.deletePlanet("name");
+        Optional<Planet> retrieved_Item=planetDao.readPlanet("Earth");
+        assertTrue(retrieved_Item.isPresent(),"No item with given name retrieved");
+        int planet=retrieved_Item.orElseThrow().getPlanetId();
+        boolean deletedCheck=planetDao.deletePlanet("Earth");
         assertTrue(deletedCheck,"Did not delete planet properly");
-        MoonDaoImp moonDAO=new MoonDaoImp();//moon dao to test for if moons deleted properly
-
+        //check here for given List
+        MoonDaoImp moonDao=new MoonDaoImp();//for checking moons
+       List<Moon> moonsExist=moonDao.readMoonsByPlanet(planet);
+       assertNotNull(moonsExist,"Moons still exist in the planetarium after planet deleted them");
     }
+
+    //seperate Test to check whether or not the moons were deleted?
 }

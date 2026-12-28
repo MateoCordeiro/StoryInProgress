@@ -3,6 +3,7 @@ package com.revature.planetarium.repository;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -148,16 +149,23 @@ class MoonDaoTest extends RepositoryTestBase {
 
 
     //maybe delete the given default information?
-    @ParameterizedTest(name ="deleteMoon({}) removes planet from list")
+    @Test
     @DisplayName("deleteMoon returns true, no Moon detected in list after")
-    void deleteMoonRemovesMoonfromPlanetarium(String moonName) throws SQLException {//implementations for deleting planet
+    void deleteMoonRemovesMoonfromPlanetarium() throws SQLException {//implementations for deleting planet
         //act, catch in case of failure/sql exception
-        boolean removeSolution=moonDao.deleteMoon(moonName);
+        boolean removeSolution=moonDao.deleteMoon("Luna");
         //maybe run a check to see if moon exists in the system after running deletion
         assertTrue(removeSolution,"Expected boolean true from deletion");
         //check if moon in planetarium
-        Optional<Moon> isPresent=moonDao.readMoon(moonName);
-        assertNull(isPresent.get(),"Moon is still present in the planetarium");
+        Optional<Moon> isPresent=moonDao.readMoon("Luna");
+        assertThrows(NoSuchElementException.class, isPresent::orElseThrow,"Moon is still present in the planetarium");
+    }
+    //delete that doesnt work?
+    @Test
+    @DisplayName("deleteMoon returns false where moon cannot be deleted")
+    void deleteMoonFalse() throws SQLException{
+        boolean removeSolution=moonDao.deleteMoon("Lunitari");
+        assertFalse(removeSolution,"returned true on deletion despite not being present");
     }
 
 
