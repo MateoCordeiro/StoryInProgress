@@ -22,4 +22,25 @@ import com.revature.planetarium.entities.Planet;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 public class PlanetDeleteApiTest extends ApiTestBase {
+//test case for deleting planet, both owned and unowned
+    private static final String DELETE_PLANET_PATH="/planetarium/user/{UserId}/planet";
+    //credential variable?
+
+    @Test()
+    @DisplayName("deletePlanet:deletes the planet with correct credentials:Happy Path")
+    public void deletePlanet_deletesProperly(){
+
+    }
+
+    @Test()
+    @DisplayName("deletePlanet:User attempts to delete planet they dont own")
+    public void deletePlanet_badCredentials(){
+
+    }
+
+    @Test()
+    @DisplayName("deletePlanet:User attempts to delete planet that doesnt exist")
+    public void deletePlanet_invalidPlanet(){
+
+    }
 }
