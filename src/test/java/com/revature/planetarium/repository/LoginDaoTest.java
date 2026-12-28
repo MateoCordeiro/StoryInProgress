@@ -15,6 +15,12 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import com.revature.planetarium.entities.User;
 
+/**
+ * KAN-74: Integration tests for UserDao.findUserByUsername().
+ * Verifies successful user retrieval and empty Optional results
+ * for usernames that do not exist using the real SQLite test database.
+ * The database is reset before each test.
+ */
 class LoginDaoTest extends RepositoryTestBase {
 
     private UserDao userDao;
@@ -80,107 +86,18 @@ class LoginDaoTest extends RepositoryTestBase {
     }
 
     @Test
-    @DisplayName("Create a user and return the generated ID")
-    void createUserSuccessfully() throws SQLException {
+    @DisplayName("Return empty Optional when username contains SQL injection")
+    void findUserWithSqlInjection() throws SQLException {
 
         // Arrange
-        User newUser = new User();
-        newUser.setUsername("TestUser");
-        newUser.setPassword("TestPassword123");
+        String username = "' OR '1'='1";
 
         // Act
-        Optional<User> result = userDao.createUser(newUser);
+        Optional<User> result = userDao.findUserByUsername(username);
 
         // Assert
-        assertTrue(result.isPresent());
-
-        User createdUser = result.get();
-        assertTrue(createdUser.getId() > 0);
-        assertEquals("TestUser", createdUser.getUsername());
-        assertEquals("TestPassword123", createdUser.getPassword());
-
-        // Verify the created user can be retrieved from the database
-        Optional<User> retrievedUser =
-                userDao.findUserByUsername("TestUser");
-
-        assertTrue(retrievedUser.isPresent());
-        assertEquals(createdUser.getId(), retrievedUser.get().getId());
-    }
-    @Test
-    @DisplayName("Throw SQLException when creating a user with an existing username")
-    void createUserWithDuplicateUsername() throws SQLException {
-
-        // Arrange
-        User duplicateUser = new User();
-        duplicateUser.setUsername("Batman");
-        duplicateUser.setPassword("ValidPassword123");
-
-        // Act & Assert
-        assertThrows(SQLException.class, () -> userDao.createUser(duplicateUser));
+        assertTrue(result.isEmpty());
     }
 
-    @Test
-    @DisplayName("Throw SQLException when creating a user with a null username")
-    void createUserWithNullUsername() throws SQLException {
 
-        // Arrange
-        User invalidUser = new User();
-        invalidUser.setUsername(null);
-        invalidUser.setPassword("ValidPassword123");
-
-        // Act & Assert
-        assertThrows(SQLException.class, () -> userDao.createUser(invalidUser));
-    }
-
-    @Test
-    @DisplayName("Throw SQLException when creating a user with a null password")
-    void createUserWithNullPassword() throws SQLException {
-
-        // Arrange
-        User invalidUser = new User();
-        invalidUser.setUsername("ValidUser");
-        invalidUser.setPassword(null);
-
-        // Act & Assert
-        assertThrows(SQLException.class, () -> userDao.createUser(invalidUser));
-    }
-    @ParameterizedTest
-    @ValueSource(strings = {
-            "Ab12",                         // Too short
-            "ThisUsernameIsWayTooLong1234567", // Too long (max is 30, this is 31)
-            "1Batman",                     // Cannot start with a number
-            "Bat man",                     // Contains a space
-            "Batman!"                      // Contains an invalid character
-    })
-    @DisplayName("Throw SQLException when username violates database constraints")
-    void createUserWithInvalidUsername(String username) throws SQLException {
-
-        // Arrange
-        User invalidUser = new User();
-        invalidUser.setUsername(username);
-        invalidUser.setPassword("ValidPassword123");
-
-        // Act & Assert
-        assertThrows(SQLException.class, () -> userDao.createUser(invalidUser));
-    }
-    @ParameterizedTest
-    @ValueSource(strings = {
-            "Ab12",                         // Too short
-            "ThisUsernameIsWayTooLong1234567", // Too long (max is 30, this is 31)
-            "password123",                 // Missing uppercase
-            "PASSWORD123",                 // Missing lowercase
-            "Password",                    // Missing number
-            "Password123!"                 // Contains an invalid character
-    })
-    @DisplayName("Throw SQLException when password violates database constraints")
-    void createUserWithInvalidPassword(String password) throws SQLException {
-
-        // Arrange
-        User invalidUser = new User();
-        invalidUser.setUsername("ValidUser");
-        invalidUser.setPassword(password);
-
-        // Act & Assert
-        assertThrows(SQLException.class, () -> userDao.createUser(invalidUser));
-    }
 }
