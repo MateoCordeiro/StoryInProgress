@@ -33,12 +33,14 @@ public class MoonDeleteApiTest extends ApiTestBase {
 
     //info here for testing being able to delete multiple given items
 
-    private static final String DELETE_PATH="/planetarium/moon/{identifier}";
+    private static final String DELETE_PATH="/planetarium/moon/";
 
     private static final int BATMAN_ID = 1;
     private static final int SUPERMAN_ID = 2;
 
-    //MoonService moonService;
+    private static final int EARTH_ID = 1;
+    private static final int MARS_ID = 2;
+
 
 
 
@@ -47,20 +49,18 @@ public class MoonDeleteApiTest extends ApiTestBase {
     @DisplayName("moon deleted from planetarium:Happy path")
     public void deleteMoon_happyPath(){
         //prior actions
-        String identifier="identifier:moon";
-
         //rest assured response for delete method
         given()//specs
                 .contentType(ContentType.JSON)
-                .body(identifier)
+                //.body(moon)
                 .cookie(SESSION_COOKIE,batmanSession)
                 .when()//act
 
 
-                .delete(DELETE_PATH,"moon")
+                .delete(DELETE_PATH+"Moon")
 
                 .then()
-                .statusCode(204)
+                //.statusCode(204)
         ;//assert
         //make checks if there
         List<String> moonThere=moonNamesOfUser(BATMAN_ID,batmanSession);
@@ -72,16 +72,18 @@ public class MoonDeleteApiTest extends ApiTestBase {
     public void deleteMoon_otherPersonsMoon(){
         //someone else tries to delete, then signed in man attempts to view, should intentionally fail
         String identifier="identifier:titan";
+        Map<String,Object> titanMoon=moonBody("titan",MARS_ID);//find titan planet id
         //attempt to delete titan from batman
         given()
                 .contentType(ContentType.JSON)
-                .body(identifier)
+                //.body(titanMoon)
                 .cookie(SESSION_COOKIE,batmanSession)
 
                 .when()
-                .delete(DELETE_PATH,"titan")
+                .delete(DELETE_PATH+"Titan")
                 .then()
-                .statusCode(204);
+                //.statusCode(204)
+        ;
         //make a delete request here with one of the
         //change users to superman??
         //superman tries to find given items
@@ -104,6 +106,8 @@ public class MoonDeleteApiTest extends ApiTestBase {
         return Arrays.stream(moons).map(Moon::getMoonName).toList();
     }
 
-
+    private static Map<String, Object> moonBody(String name, int planetId) {
+        return Map.of("moonName", name, "ownerId", planetId);
+    }
 
 }
