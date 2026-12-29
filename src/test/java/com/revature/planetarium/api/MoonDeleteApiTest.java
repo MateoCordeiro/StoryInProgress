@@ -57,14 +57,14 @@ public class MoonDeleteApiTest extends ApiTestBase {
                 .when()//act
 
 
-                .delete(DELETE_PATH+"Moon")
+                .delete(BASE_URI+DELETE_PATH+"Moon")
 
                 .then()
-                //.statusCode(204)
+                .statusCode(204)
         ;//assert
         //make checks if there
         List<String> moonThere=moonNamesOfUser(BATMAN_ID,batmanSession);
-        assertFalse(moonThere.contains("moon"),"Moon still present in the planetarium after attempting deletion");
+        assertFalse(moonThere.contains("Moon"),"Moon still present in the planetarium after attempting deletion");
     }
 
     @Test
@@ -72,7 +72,6 @@ public class MoonDeleteApiTest extends ApiTestBase {
     public void deleteMoon_otherPersonsMoon(){
         //someone else tries to delete, then signed in man attempts to view, should intentionally fail
         String identifier="identifier:titan";
-        Map<String,Object> titanMoon=moonBody("titan",MARS_ID);//find titan planet id
         //attempt to delete titan from batman
         given()
                 .contentType(ContentType.JSON)
@@ -80,9 +79,9 @@ public class MoonDeleteApiTest extends ApiTestBase {
                 .cookie(SESSION_COOKIE,batmanSession)
 
                 .when()
-                .delete(DELETE_PATH+"Titan")
+                .delete(BASE_URI+DELETE_PATH+"Titan")
                 .then()
-                //.statusCode(204)
+                .statusCode(204)
         ;
         //make a delete request here with one of the
         //change users to superman??
