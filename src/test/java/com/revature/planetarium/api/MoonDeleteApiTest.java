@@ -57,38 +57,34 @@ public class MoonDeleteApiTest extends ApiTestBase {
                 .when()//act
 
 
-                .delete(BASE_URI+DELETE_PATH+"Moon")
+                .delete(BASE_URI+DELETE_PATH+"Luna")
 
                 .then()
                 .statusCode(204)
         ;//assert
         //make checks if there
         List<String> moonThere=moonNamesOfUser(BATMAN_ID,batmanSession);
-        assertFalse(moonThere.contains("Moon"),"Moon still present in the planetarium after attempting deletion");
+        assertFalse(moonThere.contains("Luna"),"Luna still present in the planetarium after attempting deletion");
     }
 
+    // Expected defect KAN-63: any logged-in user can delete any moon.
     @Test
-    @DisplayName("attempts to delete moon owned by other person, should fail+reveal defect")
+    @DisplayName("KAN-63: Batman is refused deleting Superman's moon Titan")
     public void deleteMoon_otherPersonsMoon(){
-        //someone else tries to delete, then signed in man attempts to view, should intentionally fail
-        String identifier="identifier:titan";
-        //attempt to delete titan from batman
-        given()
-                .contentType(ContentType.JSON)
-                //.body(titanMoon)
-                .cookie(SESSION_COOKIE,batmanSession)
+        //batman attempts to delete titan
+        Response response =
+                given()
+                        .cookie(SESSION_COOKIE,batmanSession)
+                        .when()
+                        .delete(DELETE_PATH+"Titan");
+        //superman checks his own moons
+        String supermanSession=loginAndGetCookie(SUPERMAN_USERNAME,SUPERMAN_PASSWORD);
+        List<String> supermanMoons=moonNamesOfUser(SUPERMAN_ID,supermanSession);
 
-                .when()
-                .delete(BASE_URI+DELETE_PATH+"Titan")
-                .then()
-                .statusCode(204)
-        ;
-        //make a delete request here with one of the
-        //change users to superman??
-        //superman tries to find given items
-        String SupermanSession=loginAndGetCookie(SUPERMAN_USERNAME,SUPERMAN_PASSWORD);
-        List<String> moonFound=moonNamesOfUser(SUPERMAN_ID,SupermanSession);
-        assertTrue(moonFound.contains("titan"),"Superman list does not contain titan:Batman deleted superman's moon");
+        assertAll(
+                () -> response.then().statusCode(anyOf(is(400), is(401), is(403))),
+                () -> assertTrue(supermanMoons.contains("Titan"),
+                        "Batman deleted Superman's moon Titan; Superman's moons: "+supermanMoons));
     }
 
 

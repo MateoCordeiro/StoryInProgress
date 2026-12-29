@@ -221,9 +221,9 @@ class MoonCreateApiTest extends ApiTestBase {
     }
 
     @Test
-    @DisplayName("POST with URL planet 1 but body ownerId 2 returns 400 Invalid planet identifier and adds no moon to Mars")
+    @DisplayName("KAN-100: POST with URL planet 1 but body ownerId 2 returns 400 Invalid planet identifier and adds no moon to Mars")
     void createMoon_planetMismatch_returns400() {
-        // Expected defect: the app ignores the planet id in the URL and uses only the body's ownerId.
+        // Expected defect KAN-100: the app ignores the planet id in the URL and uses only the body's ownerId.
         // Arrange
         Map<String, Object> moon = moonBody(VALID_NAME, MARS_ID);
 
