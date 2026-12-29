@@ -102,10 +102,10 @@ These are JUnit tests and don't need Chrome. Run them from the repo root:
 
 | Layer | Command | Needs the app? | Expected result |
 |---|---|---|---|
-| Repository | `mvn test -Dtest='*DaoTest'` | No | 74 pass |
-| Service | `mvn test -Dtest='*ServiceTest'` | No | 69 pass, 19 fail on purpose |
-| API | `mvn test -Dtest='*ApiTest'` | Yes, on port 8080 with `--environment test` (see step 1) | 100 pass, 10 fail on purpose |
-| All three layers | `mvn test -Dtest='*DaoTest,*ServiceTest,*ApiTest'` | Yes, for the API tests | 243 pass, 29 fail on purpose |
+| Repository | `mvn test -Dtest='*DaoTest'` | No | 89 pass |
+| Service | `mvn test -Dtest='*ServiceTest'` | No | 84 pass, 19 fail on purpose |
+| API | `mvn test -Dtest='*ApiTest'` | Yes, on port 8080 with `--environment test` (see step 1) | 127 pass, 13 fail on purpose |
+| All three layers | `mvn test -Dtest='*DaoTest,*ServiceTest,*ApiTest'` | Yes, for the API tests | 300 pass, 32 fail on purpose |
 
 - A plain `mvn test` also runs `TestRunner` (Cucumber), which needs Chrome, and `TestDataFilesTest`, which checks that the shared CSV files parse.
 - The failing tests are known defects. The "Sprint 2 Matrix" tab of the RTM lists them with their Jira keys.
